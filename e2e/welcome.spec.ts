@@ -112,7 +112,19 @@ test('on a phone, changing the year gives the map back and says it can be tapped
 
   await page.getByRole('button', { name: 'Next year: 1920 AD' }).click();
   await expect(page.getByRole('dialog', { name: WELCOME })).toHaveCount(0);
-  await expect(page.getByText(HINT)).toBeVisible();
+
+  // Without WebGL 2 (some CI browsers) there is no map to tap, so no hint.
+  const hasWebGL2 = await page.evaluate(() =>
+    Boolean(document.createElement('canvas').getContext('webgl2')),
+  );
+  if (!hasWebGL2) {
+    await mapReady(page);
+    await page.waitForTimeout(500);
+    await expect(page.getByText(HINT)).toHaveCount(0);
+    test.skip(true, 'No WebGL 2 here; the welcome closing was verified.');
+  }
+  // The hint waits for the new year to draw.
+  await expect(page.getByText(HINT)).toBeVisible({ timeout: 30_000 });
 
   // The hint goes once a place is selected, and stays away after that.
   await page.getByRole('button', { name: 'Find a place' }).click();
