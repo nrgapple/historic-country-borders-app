@@ -6,7 +6,7 @@ Feedback is the only dynamic application route. Cloudflare Workers Static Assets
 
 The Worker accepts JSON `POST` requests from the same origin, limits actual and declared bodies to 8 KiB, validates field types/lengths, applies the strict per-client `FeedbackRateLimiter` SQLite Durable Object, and bounds destination requests at five seconds. It returns `429` when limited and a non-secret `503` when configuration or destinations are unavailable. Responses use `Cache-Control: no-store`.
 
-The accepted fields are rating (`nice`, `meh`, or `bad`), visitor ID, optional email/message, and bounded metadata. The browser remains usable if submission fails.
+The accepted fields are an optional rating (`nice`, `meh`, or `bad`), visitor ID, optional email/message, and bounded metadata. An unrated submission is stored with `Rating` left empty: the Worker omits the field, because Airtable rejects a record whose single-select value is an empty string. The browser remains usable if submission fails.
 
 ## Secrets
 
