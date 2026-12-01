@@ -27,8 +27,9 @@ vi.mock('../../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/analytics')>()),
   track: vi.fn(),
 }));
+const fingerprint = vi.hoisted(() => ({ value: 'visitor-1' as string | null }));
 vi.mock('../../hooks/useFingerPrint', () => ({
-  useFingerPrint: (enabled: boolean) => (enabled ? 'visitor-1' : null),
+  useFingerPrint: (enabled: boolean) => (enabled ? fingerprint.value : null),
 }));
 
 function OpenOverlay({ overlay }: { overlay: Exclude<Overlay, null> }) {
@@ -333,6 +334,30 @@ describe('FeedbackDialog', () => {
     expect(feedbackEvents()).toEqual([
       { outcome: 'sent', rating: 'nice', has_message: true, has_email: false },
     ]);
+  });
+
+  it('sends when the fingerprint never arrives (blocked or slow)', async () => {
+    fingerprint.value = null;
+    try {
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ message: 'success' }),
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      openFeedback();
+
+      const submit = screen.getByRole('button', { name: 'Send feedback' });
+      fireEvent.click(screen.getByRole('radio', { name: 'Okay' }));
+      expect(submit).toBeEnabled();
+      await act(async () => fireEvent.click(submit));
+
+      expect(await screen.findByText(/feedback was sent/)).toBeInTheDocument();
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual(
+        expect.objectContaining({ rate: 'meh', visitorId: 'unavailable' }),
+      );
+    } finally {
+      fingerprint.value = 'visitor-1';
+    }
   });
 
   it('sends a message without a rating', async () => {

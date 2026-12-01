@@ -90,6 +90,26 @@ describe('useWelcome', () => {
     expect(hasSeenWelcome(window.localStorage)).toBe(true);
   });
 
+  it('gives the map back when the visitor changes the year', () => {
+    mount('/year/1492');
+    expect(getState().overlay).toBe('welcome');
+    act(() => actions.setYear(1500, 'step'));
+    expect(getState().overlay).toBeNull();
+    expect(hasSeenWelcome(window.localStorage)).toBe(true);
+  });
+
+  it('keeps the tour, and a welcome the visitor opened, through a year change', () => {
+    mount('/year/1492');
+    act(() => actions.setWelcomeView('tour'));
+    act(() => actions.setYear(1500, 'step'));
+    expect(getState().overlay).toBe('welcome');
+
+    act(() => actions.closeOverlay());
+    act(() => actions.openWelcome('notes'));
+    act(() => actions.setYear(1530, 'step'));
+    expect(getState().overlay).toBe('welcome');
+  });
+
   it('never opens by itself in focus mode', () => {
     go('/year/1492?place=Venice');
     actions.init(1492);

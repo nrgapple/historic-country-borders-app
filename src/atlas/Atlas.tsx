@@ -7,6 +7,7 @@ import { initAnalytics, track, trackPageview } from '../lib/analytics';
 import AboutDialog from '../components/AboutDialog';
 import FeedbackDialog from '../components/FeedbackDialog';
 import MapStatus from '../components/MapStatus';
+import SelectHint from '../components/SelectHint';
 import ChangesSummary from '../components/ChangesSummary';
 import PlaceFinder from '../components/PlaceFinder';
 import ProjectorCaption from '../components/ProjectorCaption';
@@ -25,7 +26,8 @@ import { formatYearLong } from '../lib/years';
 import sources from '../data/sources.json';
 import { panelFacts, territorySubtitle } from './facts';
 import { actions, InitialYear, useAtlas, YEARS } from './store';
-import { useWelcome } from './useWelcome';
+import { closeWelcome, useWelcome } from './useWelcome';
+import { useSelectHint } from './useSelectHint';
 import type { MapHandle } from './mapController';
 import './compact.css';
 
@@ -51,20 +53,6 @@ const SHORTCUTS = [
 ];
 
 const sourceDate = new Date(sources.historical.commitDate);
-
-/** Closing the welcome returns focus to About, where it can be reopened. */
-const closeWelcome = () => {
-  const hadFocus = document.activeElement?.closest('.welcome');
-  actions.closeOverlay();
-  if (hadFocus) {
-    const more = document.querySelector<HTMLElement>('.toolbar__more');
-    if (more?.getClientRects().length) more.focus();
-    else
-      document
-        .querySelector<HTMLElement>('.toolbar [aria-label="About this map"]')
-        ?.focus();
-  }
-};
 
 const territoryOption = (t: Territory): PlaceOption => {
   const partOf = t.PARTOF?.trim();
@@ -99,6 +87,7 @@ function AtlasApp() {
   const projectorText = useAtlas((s) => s.settings.projectorText);
   const overlay = useAtlas((s) => s.overlay);
   const welcomeOpen = useWelcome();
+  const selectHint = useSelectHint();
   const welcomeView = useAtlas((s) => s.welcomeView);
   const welcomeAuto = useAtlas((s) => s.welcomeAuto);
   const index = useYearIndex(year);
@@ -205,6 +194,8 @@ function AtlasApp() {
           loadingLabel={`Loading borders for ${yearLabel}`}
           readyLabel={`Showing borders for ${yearLabel}`}
         />
+
+        {selectHint && <SelectHint />}
 
         {!focusMode && (
           <MapKeySlot

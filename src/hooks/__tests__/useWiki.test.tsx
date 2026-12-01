@@ -7,6 +7,12 @@ import {
   useWikiSummary,
   wikiQueryUrl,
 } from '../useWiki';
+import { track } from '../../lib/analytics';
+
+vi.mock('../../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../lib/analytics')>()),
+  track: vi.fn(),
+}));
 
 const page = (overrides: Record<string, unknown> = {}) => ({
   ok: true,
@@ -69,6 +75,11 @@ describe('useWikiSummary', () => {
     const missing = renderHook(() => useWikiSummary('Nowhere'));
     await waitFor(() => expect(missing.result.current.isMissing).toBe(true));
     expect(missing.result.current.error).toBeUndefined();
+    // Which territory has no summary is the part worth knowing.
+    expect(track).toHaveBeenCalledWith('wiki_summary', {
+      outcome: 'missing',
+      name: 'Nowhere',
+    });
 
     vi.mocked(fetch).mockResolvedValueOnce({
       ok: false,

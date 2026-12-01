@@ -16,7 +16,9 @@ export const useFingerPrint = (enabled = true) => {
       const result = await fp.get();
       if (active) setFingerprint(result.visitorId);
     };
-    void getFingerprint();
+    // A blocked or failed fingerprint leaves the value null; callers must
+    // work without it.
+    getFingerprint().catch(() => {});
 
     return () => {
       active = false;

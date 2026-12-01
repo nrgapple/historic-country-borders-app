@@ -75,7 +75,10 @@ export interface Events {
   settings_reset: Record<string, never>;
   focus_mode: { enabled: boolean };
   changes_open: { year: number };
-  wiki_summary: { outcome: 'loaded' | 'missing' | 'error' };
+  /** `name` (the territory or district) only when the summary is missing. */
+  wiki_summary: { outcome: 'loaded' | 'missing' | 'error'; name?: string };
+  /** The one-time "tap a place" hint appeared (src/atlas/useSelectHint.ts). */
+  select_hint: Record<string, never>;
   link_copy: { outcome: 'copied' | 'manual' };
   /** Every send attempt: `sent`, or `failed` with why (never the text). */
   feedback_submit: {
