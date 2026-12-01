@@ -13,6 +13,10 @@
  * - Debugging: script errors (`js_error`), Core Web Vitals (`web_vitals`),
  *   map failures, load times and gesture outcomes. Add `?ga_debug=1` to a
  *   page to see its events in GA's DebugView.
+ * - Real visitors only: nothing is sent from automated browsers (crawlers
+ *   that run scripts, headless browsers, test drivers), from a tab nobody has
+ *   looked at yet, or from a browser that opted out with `?analytics=off`.
+ *   Timings from a page that was in the background are left out.
  *
  * Event names and parameters are typed below; keep values low-cardinality.
  */
@@ -32,14 +36,21 @@ export interface Events {
   map_ready: {
     page_type: PageType;
     year?: number;
-    load_ms: number;
+    /** Left out when the page was in the background while it loaded. */
+    load_ms?: number;
     theme: string;
     low_power: boolean;
   };
   /** A later year has drawn after a year change. */
-  year_loaded: { year: number; load_ms: number; animated: boolean };
+  year_loaded: { year: number; load_ms?: number; animated: boolean };
   map_unavailable: { page_type: PageType; reason: string };
-  data_error: { page_type: PageType; what: string; year?: number };
+  /** `reason` is `failureReason` of the error: `http_404`, `network`, … */
+  data_error: {
+    page_type: PageType;
+    what: string;
+    year?: number;
+    reason: string;
+  };
   year_change: {
     year: number;
     from_year: number;
@@ -55,8 +66,10 @@ export interface Events {
     frames?: number;
     slow_frames?: number;
   };
-  country_select: { name: string; year: number; source: string };
-  district_select: { name: string; source: string };
+  // `via`, never `source`: GA reads an event's `source` as the traffic
+  // source, which filed these sessions under "map" and "finder".
+  country_select: { name: string; year: number; via: string };
+  district_select: { name: string; via: string };
   overlay_open: { overlay: string; view?: string; auto?: boolean };
   setting_changed: { setting: string; value: string };
   settings_reset: Record<string, never>;
@@ -106,6 +119,8 @@ let pending: Array<[string, EventParams]> = [];
 let started = false;
 let pageType: PageType = 'other';
 let debug = false;
+/** An automated browser or an opted-out one: nothing is queued or sent. */
+let disabled = false;
 
 /** `origin + pathname`: the camera and place in the query stay out of GA. */
 export const cleanLocation = (href: string) => {
@@ -118,7 +133,7 @@ export const cleanLocation = (href: string) => {
 };
 
 const send = (name: string, params: EventParams) => {
-  if (!measurementId || typeof window === 'undefined') return;
+  if (!measurementId || disabled || typeof window === 'undefined') return;
   // gtag would attach the full URL (camera and place) to every event.
   const full: EventParams = {
     page_location: cleanLocation(window.location.href),
@@ -143,9 +158,145 @@ export const trackPageview = (year?: number) =>
     year,
   });
 
+/* ---- Real visitors only -------------------------------------------------- */
+
+const AUTOMATION_UA =
+  /bot[/;)-]|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|prerender|phantomjs|bingpreview|facebookexternalhit|google-inspectiontool|ptst/i;
+
+/**
+ * Browsers no person is driving: crawlers and link previewers that run
+ * scripts, headless browsers and test drivers (WebDriver sets
+ * `navigator.webdriver`; old headless Chrome reports no languages). GA drops
+ * the bots on its own list, but not these.
+ */
+export const isAutomated = (
+  nav: Pick<Navigator, 'userAgent' | 'webdriver' | 'languages'> = navigator,
+) =>
+  nav.webdriver === true ||
+  AUTOMATION_UA.test(nav.userAgent ?? '') ||
+  (Array.isArray(nav.languages) && nav.languages.length === 0);
+
+/** Persisted by `?analytics=off`, cleared by `?analytics=on`. */
+export const OPT_OUT_KEY = 'historic-borders-analytics';
+
+/**
+ * The owner's own browsers (and anyone who prefers it) leave the numbers:
+ * open any page once with `?analytics=off`; `?analytics=on` counts it again.
+ */
+const optedOut = () => {
+  const choice = new URLSearchParams(window.location.search).get('analytics');
+  try {
+    if (choice === 'off') localStorage.setItem(OPT_OUT_KEY, 'off');
+    else if (choice === 'on') localStorage.removeItem(OPT_OUT_KEY);
+    return localStorage.getItem(OPT_OUT_KEY) === 'off';
+  } catch {
+    // Storage blocked: the choice holds for this page only.
+    return choice === 'off';
+  }
+};
+
+/* ---- Page visibility ------------------------------------------------------ */
+
+// On the `performance.now()` clock. A background tab loads and draws late, or
+// not at all, so its timings say nothing about the site's speed.
+let firstHiddenAt = Infinity;
+let lastHiddenAt = -Infinity;
+let watchingVisibility = false;
+
+const markHidden = (at: number) => {
+  firstHiddenAt = Math.min(firstHiddenAt, at);
+  lastHiddenAt = Math.max(lastHiddenAt, at);
+};
+
+const watchVisibility = () => {
+  if (watchingVisibility) return;
+  watchingVisibility = true;
+  if (document.visibilityState === 'hidden') markHidden(0);
+  try {
+    // Chromium also reports what happened before this script ran.
+    for (const entry of performance.getEntriesByType('visibility-state'))
+      if (entry.name === 'hidden') markHidden(entry.startTime);
+  } catch {
+    // Not supported here.
+  }
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+      if (document.visibilityState === 'hidden') markHidden(performance.now());
+    },
+    true,
+  );
+};
+
+/**
+ * Whether the page was in the background at any time since `since`
+ * (`performance.now()`; 0 is the navigation). Timings that span such a
+ * moment are not sent.
+ */
+export const wasHiddenSince = (since: number) =>
+  typeof document !== 'undefined' &&
+  (document.visibilityState === 'hidden' || lastHiddenAt >= since);
+
+/** Runs `run` now, or the first time somebody looks at the page. */
+const whenVisible = (run: () => void) => {
+  if (document.visibilityState !== 'hidden') return run();
+  const onChange = () => {
+    if (document.visibilityState === 'hidden') return;
+    document.removeEventListener('visibilitychange', onChange);
+    run();
+  };
+  document.addEventListener('visibilitychange', onChange);
+};
+
+/* ---- Failed loads --------------------------------------------------------- */
+
+/**
+ * Why a data file failed to load, as a short fixed vocabulary: `http_404`
+ * (any status from 400), `offline`, `network` (no response: connection lost,
+ * blocked, DNS), `aborted`, `parse` (not the JSON expected), else the error's
+ * name. Never the URL or the message.
+ */
+export function failureReason(error: unknown): string {
+  const name = error instanceof Error ? error.name : '';
+  const message = String(error instanceof Error ? error.message : error);
+  // MapLibre's AJAXError carries the status; from its worker only the
+  // message ("AJAXError: Not Found (404): <url>") survives. Our own
+  // `fetchJson` says "failed with HTTP 404".
+  const status = (error as { status?: unknown } | null)?.status;
+  const found = /\((\d{1,3})\)|\bHTTP (\d{3})\b/.exec(message);
+  const code =
+    typeof status === 'number'
+      ? status
+      : Number(found?.[1] ?? found?.[2] ?? NaN);
+  if (code >= 400) return `http_${code}`;
+  if (name === 'AbortError' || /\babort/i.test(message)) return 'aborted';
+  if (
+    code === 0 ||
+    /failed to fetch|load failed|networkerror|network (request|error)/i.test(
+      message,
+    )
+  )
+    return typeof navigator !== 'undefined' && navigator.onLine === false
+      ? 'offline'
+      : 'network';
+  if (
+    name === 'SyntaxError' ||
+    /\bjson\b|unexpected (token|end)/i.test(message)
+  )
+    return 'parse';
+  return /^[A-Za-z]{1,40}$/.test(name) ? name : 'other';
+}
+
 /* ---- Script errors ------------------------------------------------------ */
 
 const errorKeys = new Set<string>();
+
+/**
+ * Browser noise that says nothing about the app and would use up the five
+ * reports a page gets: the benign ResizeObserver notice, and "Script error."
+ * (an error in someone else's script, such as an extension, with no detail).
+ */
+const NOISE = /^(Uncaught )?(ResizeObserver loop|Script error\.?$)/;
 
 /** A short, deduplicated, capped error report: never a stack or a URL query. */
 export function reportError(
@@ -160,6 +311,7 @@ export function reportError(
   )
     .replace(/https?:\/\/\S+/g, '<url>')
     .slice(0, 100);
+  if (NOISE.test(text)) return;
   const name = (file ?? '').split(/[?#]/)[0].split('/').pop() || 'unknown';
   const key = `${kind}|${text}|${name}`;
   if (errorKeys.has(key)) return;
@@ -184,6 +336,8 @@ type EventTimingEntry = PerformanceEntry & { interactionId?: number };
 /**
  * LCP, CLS (largest 5 s session window) and INP (the slowest interaction,
  * a fair estimate below 50 interactions), sent once when the page is hidden.
+ * LCP counts only while the page has never been in the background: a tab
+ * opened behind another paints when it is first looked at, minutes later.
  */
 const watchVitals = () => {
   if (typeof PerformanceObserver === 'undefined') return;
@@ -207,7 +361,9 @@ const watchVitals = () => {
       // Not supported here (Safari has no layout-shift or event timing).
     }
   };
-  observe('largest-contentful-paint', (e) => (lcp = e.startTime));
+  observe('largest-contentful-paint', (e) => {
+    if (e.startTime < firstHiddenAt) lcp = e.startTime;
+  });
   observe('layout-shift', (e) => {
     const shift = e as ShiftEntry;
     if (shift.hadRecentInput) return;
@@ -245,13 +401,20 @@ const watchVitals = () => {
 
 /**
  * Starts analytics for this page (idempotent). Error and vitals listeners
- * start at once; the GA script loads when the page is idle.
+ * start at once; the GA script loads when the page is idle and somebody is
+ * looking at it. Automated and opted-out browsers get none of it.
  */
 export const initAnalytics = (type: PageType) => {
   pageType = type;
   if (started || !measurementId || typeof window === 'undefined') return;
   started = true;
+  if (isAutomated() || optedOut()) {
+    disabled = true;
+    pending = [];
+    return;
+  }
   debug = new URLSearchParams(window.location.search).has('ga_debug');
+  watchVisibility();
   watchErrors();
   watchVitals();
   const load = () =>
@@ -280,8 +443,11 @@ export const initAnalytics = (type: PageType) => {
     window.requestIdleCallback
       ? window.requestIdleCallback(load, { timeout: 5000 })
       : window.setTimeout(load, 2000);
-  if (document.readyState === 'complete') idle();
-  else window.addEventListener('load', idle, { once: true });
+  // A tab restored or opened in the background is not a visit until it is
+  // looked at; its events wait in the queue.
+  const start = () => whenVisible(idle);
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 };
 
 /** Test helper. */
@@ -291,6 +457,9 @@ export const __resetAnalytics = () => {
   started = false;
   pageType = 'other';
   debug = false;
+  disabled = false;
+  firstHiddenAt = Infinity;
+  lastHiddenAt = -Infinity;
   errorKeys.clear();
 };
 

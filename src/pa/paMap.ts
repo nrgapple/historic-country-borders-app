@@ -284,7 +284,7 @@ export function mountPaMap(container: HTMLElement): MapHandle {
     })[0];
     const id = typeof hit?.id === 'number' ? hit.id : undefined;
     const name = id !== undefined ? index?.districts[id]?.NAME : undefined;
-    if (name) track('district_select', { name, source: 'map' });
+    if (name) track('district_select', { name, via: 'map' });
     actions.select(name ?? null);
   });
   for (const layer of PA_INTERACTIVE_LAYERS) {

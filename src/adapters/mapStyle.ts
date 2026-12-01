@@ -33,6 +33,7 @@ import {
   type LegendEntry,
 } from '../atlas/classic';
 import type { Settings } from '../atlas/settings';
+import { matchStateDependence } from '../lib/featureStatePaint';
 import { applyLayerProperties } from '../lib/styleDiff';
 import {
   TEXTBOOK_COLOR,
@@ -134,11 +135,26 @@ export const createStyle = ({
  * (textbookStyle.ts), so a theme switch only sets properties. With the relief
  * added (after first paint), it is placed as T6's `addRelief` places it.
  * T6's graticule is left out of both.
+ *
+ * A paint property that follows the selection's feature-state in one theme
+ * follows it in the other too (featureStatePaint.ts): a switch that changed
+ * that made MapLibre throw on the tiles still on screen.
  */
 export function styledLayers(
   theme: ThemeId,
   options: ClassicStyleOptions,
   withRelief = false,
+): LayerSpecification[] {
+  const other: ThemeId = theme === 'textbook' ? 'classic' : 'textbook';
+  return matchStateDependence(themedLayers(theme, options, withRelief), [
+    themedLayers(other, options, withRelief),
+  ]);
+}
+
+function themedLayers(
+  theme: ThemeId,
+  options: ClassicStyleOptions,
+  withRelief: boolean,
 ): LayerSpecification[] {
   const classic = buildLayers(options);
   if (withRelief)

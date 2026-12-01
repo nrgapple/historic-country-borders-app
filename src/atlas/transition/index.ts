@@ -31,6 +31,7 @@ import { TEXTBOOK_LAYER } from '../../adapters/textbookStyle';
 import type { YearIndex } from '../../adapters/yearData';
 import type { YearGeometry } from './geometry';
 import type { GeometryRequest } from './geometry.worker';
+import { Fader, type Fade, type FadeMap } from './fader';
 import { TransitionRenderer, type GpuGeometry } from './gl';
 import { reportError, track } from '../../lib/analytics';
 import { buildPalette, type PaintSource } from './paint';
@@ -148,66 +149,6 @@ function geometryClient() {
 }
 
 /* ---- Fading the vector lines and the labels ----------------------------- */
-
-type Fade = { id: string; prop: string };
-
-/**
- * Hides paint properties with MapLibre's own paint transitions and puts the
- * style's values back afterwards. Only opacity properties that the style
- * either leaves unset or that `reassert` re-hides after the controller
- * re-applies the theme.
- */
-class Fader {
-  private saved = new Map<string, unknown>();
-  constructor(
-    private map: MapLibreMap,
-    private fades: Fade[],
-  ) {}
-
-  private set(fade: Fade, value: unknown, duration: number) {
-    const loose = this.map as unknown as {
-      setPaintProperty(id: string, k: string, v: unknown): void;
-    };
-    if (!this.map.getLayer(fade.id)) return;
-    loose.setPaintProperty(fade.id, `${fade.prop}-transition`, {
-      duration,
-      delay: 0,
-    });
-    loose.setPaintProperty(fade.id, fade.prop, value);
-  }
-
-  hide(duration: number) {
-    for (const fade of this.fades) {
-      if (!this.map.getLayer(fade.id)) continue;
-      const key = `${fade.id}|${fade.prop}`;
-      const current = (
-        this.map as unknown as {
-          getPaintProperty(id: string, k: string): unknown;
-        }
-      ).getPaintProperty(fade.id, fade.prop);
-      if (current !== 0 || !this.saved.has(key)) this.saved.set(key, current);
-      this.set(fade, 0, duration);
-    }
-  }
-
-  restore(duration: number) {
-    for (const fade of this.fades) {
-      const key = `${fade.id}|${fade.prop}`;
-      if (this.saved.has(key)) this.set(fade, this.saved.get(key), duration);
-    }
-    this.saved.clear();
-  }
-
-  /** Drops the transition overrides once the fade-in is over. */
-  clearTransitions() {
-    const loose = this.map as unknown as {
-      setPaintProperty(id: string, k: string, v: unknown): void;
-    };
-    for (const fade of this.fades)
-      if (this.map.getLayer(fade.id))
-        loose.setPaintProperty(fade.id, `${fade.prop}-transition`, undefined);
-  }
-}
 
 const LABEL_SOURCES = new Set<string>([
   SOURCE.labels,
@@ -519,7 +460,7 @@ export function createBorderTransitions(
         ? Math.max(old.bandWidth, next.bandWidth) * ratio
         : 0;
 
-      this.fader = new Fader(map, fadesFor(map));
+      this.fader = new Fader(map as unknown as FadeMap, fadesFor(map));
       this.layer = {
         id: OVERLAY_LAYER_ID,
         type: 'custom',

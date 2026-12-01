@@ -49,7 +49,12 @@ import {
   type Bbox,
 } from './store';
 import { collapseAttributionOnIdle } from './attribution';
-import { reportError, track } from '../lib/analytics';
+import {
+  failureReason,
+  reportError,
+  track,
+  wasHiddenSince,
+} from '../lib/analytics';
 import { skipReason } from './transition/plan';
 import type { BorderTransitions } from './transition';
 
@@ -434,10 +439,15 @@ export function mountMap(container: HTMLElement): MapHandle {
         frameSharedPlace = false;
         applySelection();
       },
-      () => {
+      (error: unknown) => {
         if (!destroyed && year === getState().year) {
           actions.setStatus('error');
-          track('data_error', { page_type: 'year', what: 'index', year });
+          track('data_error', {
+            page_type: 'year',
+            what: 'index',
+            year,
+            reason: failureReason(error),
+          });
         }
       },
     );
@@ -485,21 +495,25 @@ export function mountMap(container: HTMLElement): MapHandle {
     if (bordersYear !== state.year || transitions?.running) return;
     if (!container.hasAttribute('data-loaded')) {
       // Time to a drawn map: from navigation for the first, from the year
-      // change for later ones (performance.now() starts at navigation).
+      // change for later ones (performance.now() starts at navigation). A
+      // page that was in the background meanwhile drew late for that reason
+      // alone, so its time is left out.
       const now = performance.now();
       if (!mapReadySent) {
         mapReadySent = true;
         track('map_ready', {
           page_type: 'year',
           year: state.year,
-          load_ms: Math.round(now),
+          load_ms: wasHiddenSince(0) ? undefined : Math.round(now),
           theme: state.theme,
           low_power: lowPower,
         });
       } else if (yearRequestedAt) {
         track('year_loaded', {
           year: state.year,
-          load_ms: Math.round(now - yearRequestedAt),
+          load_ms: wasHiddenSince(yearRequestedAt)
+            ? undefined
+            : Math.round(now - yearRequestedAt),
           animated: yearAnimated,
         });
       }
@@ -527,6 +541,7 @@ export function mountMap(container: HTMLElement): MapHandle {
         page_type: 'year',
         what: sourceId,
         year: getState().year,
+        reason: failureReason(event.error),
       });
     } else {
       // A listener replaces MapLibre's own logging; keep other errors visible.

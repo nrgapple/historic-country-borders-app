@@ -40,6 +40,7 @@ import {
 } from '../styles/tokens';
 import { FONTSTACK, GLYPHS_URL } from '../adapters/glyphs';
 import type { Settings } from '../atlas/settings';
+import { keepStateBinder } from '../lib/featureStatePaint';
 import { applyLayerProperties } from '../lib/styleDiff';
 import { TEXTBOOK_MARKER } from '../adapters/textbookStyle';
 import { districtEdge, districtFill } from './palette';
@@ -381,19 +382,25 @@ export const dynamicProperties = (o: PaStyleOptions) => {
         // A data colouring keeps its colour when selected; the outline marks
         // it. A marks a plain selection with its madder wash; B keeps the
         // district's own tint under the selection hatch.
-        'fill-color':
+        // Only some of these follow the selection's feature-state, and a
+        // switch of colouring or theme that changed that made MapLibre throw
+        // (featureStatePaint.ts): all are written as following it.
+        'fill-color': keepStateBinder(
           thematic ??
-          (b ? washFill : ['case', isSelected, c.selectedFill, washFill]),
-        'fill-opacity': thematic
-          ? thematicFillOpacity(s)
-          : [
-              'case',
-              isSelected,
-              round(
-                Math.min(1, districtFillOpacity(s, theme) + (b ? 0.1 : 0.35)),
-              ),
-              districtFillOpacity(s, theme),
-            ],
+            (b ? washFill : ['case', isSelected, c.selectedFill, washFill]),
+        ),
+        'fill-opacity': keepStateBinder(
+          thematic
+            ? thematicFillOpacity(s)
+            : [
+                'case',
+                isSelected,
+                round(
+                  Math.min(1, districtFillOpacity(s, theme) + (b ? 0.1 : 0.35)),
+                ),
+                districtFillOpacity(s, theme),
+              ],
+        ),
       },
     },
     [PA_LAYER.districtHatch]: {

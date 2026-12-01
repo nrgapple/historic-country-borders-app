@@ -190,10 +190,14 @@ const hatchImage = e([
   ],
 ]);
 
-/** The mock's 92 % fill at the app's default 0.7 opacity preference. */
+/**
+ * The mock's 92 % fill at the app's default 0.7 opacity preference. Capped
+ * at 1: a preference above 0.76 would ask for more, MapLibre rejects an
+ * opacity above 1 and with it the whole style, and the map stays blank.
+ */
 const OPACITY_SCALE = 0.92 / 0.7;
 export const textbookFillOpacity = (o: ClassicStyleOptions): number =>
-  round3(clamp(o.settings.countryOpacity, 0.1, 1) * OPACITY_SCALE);
+  round3(Math.min(1, clamp(o.settings.countryOpacity, 0.1, 1) * OPACITY_SCALE));
 
 const thickness = (o: ClassicStyleOptions) =>
   clamp(o.settings.borderThickness, 0, 4) / 2;
