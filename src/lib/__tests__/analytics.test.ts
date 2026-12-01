@@ -40,7 +40,19 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  setVisibility('visible');
+  window.localStorage.clear();
 });
+
+/** jsdom never hides the page: stand in for a background tab. */
+function setVisibility(state: 'visible' | 'hidden') {
+  Object.defineProperty(document, 'visibilityState', {
+    configurable: true,
+    get: () => state,
+  });
+  document.dispatchEvent(new Event('visibilitychange'));
+}
 
 describe('analytics', () => {
   it('does nothing at all without a measurement ID', async () => {
@@ -185,10 +197,185 @@ describe('analytics', () => {
     ]);
   });
 
+  it('leaves out browser noise so it cannot use up the error reports', async () => {
+    const a = await load('G-TEST123');
+    a.initAnalytics('year');
+    a.reportError(
+      'error',
+      'ResizeObserver loop completed with undelivered notifications.',
+    );
+    a.reportError('error', 'ResizeObserver loop limit exceeded');
+    a.reportError('error', 'Script error.');
+    expect(a.__pending()).toEqual([]);
+    a.reportError('error', 'Script error in our own code');
+    expect(a.__pending()).toHaveLength(1);
+  });
+
+  it('names why a data file failed, never with the URL', async () => {
+    const a = await load('G-TEST123');
+    const ajax = (status: number, text: string) =>
+      Object.assign(
+        new Error(
+          `AJAXError: ${text} (${status}): https://x.test/data/1914.json`,
+        ),
+        { status },
+      );
+    expect(a.failureReason(ajax(404, 'Not Found'))).toBe('http_404');
+    expect(a.failureReason(ajax(503, 'Service Unavailable'))).toBe('http_503');
+    // From MapLibre's worker only the message survives.
+    expect(
+      a.failureReason(
+        new Error('AJAXError: Not Found (404): https://x.test/a.json'),
+      ),
+    ).toBe('http_404');
+    expect(
+      a.failureReason(
+        new Error('Request for /data/a.json failed with HTTP 500.'),
+      ),
+    ).toBe('http_500');
+    expect(a.failureReason(ajax(0, 'Failed to fetch'))).toBe('network');
+    expect(a.failureReason(new TypeError('Failed to fetch'))).toBe('network');
+    expect(a.failureReason(new TypeError('Load failed'))).toBe('network');
+    vi.stubGlobal('navigator', { onLine: false });
+    expect(a.failureReason(new TypeError('Failed to fetch'))).toBe('offline');
+    vi.unstubAllGlobals();
+    expect(
+      a.failureReason(new DOMException('The user aborted', 'AbortError')),
+    ).toBe('aborted');
+    expect(a.failureReason(new SyntaxError('Unexpected token < in JSON'))).toBe(
+      'parse',
+    );
+    expect(a.failureReason(new RangeError('too deep'))).toBe('RangeError');
+    expect(a.failureReason('boom')).toBe('other');
+    expect(a.failureReason(undefined)).toBe('other');
+  });
+
   it('bounds the queue if GA never loads', async () => {
     const a = await load('G-TEST123');
     a.initAnalytics('year');
     for (let i = 0; i < 200; i++) a.track('changes_open', { year: i });
     expect(a.__pending().length).toBeLessThanOrEqual(60);
+  });
+});
+
+describe('analytics counts real visitors only', () => {
+  const nav = (changes: Partial<Navigator>) =>
+    ({
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36',
+      webdriver: false,
+      languages: ['en-US', 'en'],
+      ...changes,
+    }) as Navigator;
+
+  it('recognises automated browsers, and no ordinary one', async () => {
+    const a = await load('G-TEST123');
+    expect(a.isAutomated(nav({}))).toBe(false);
+    for (const userAgent of [
+      // Phones and tablets whose names contain "bot" or "spider"-like words.
+      'Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 21) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1',
+      'Mozilla/5.0 (X11; CrOS x86_64 16433.41.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36',
+    ])
+      expect(a.isAutomated(nav({ userAgent })), userAgent).toBe(false);
+    // Test drivers: Playwright, Puppeteer, Selenium.
+    expect(a.isAutomated(nav({ webdriver: true }))).toBe(true);
+    // Old headless Chrome.
+    expect(a.isAutomated(nav({ languages: [] }))).toBe(true);
+    for (const userAgent of [
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/142.0.0.0 Safari/537.36',
+      'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/142.0.0.0 Safari/537.36',
+      'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)',
+      'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)',
+      'Mozilla/5.0 (Linux; Android 11; moto g power) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse',
+      'Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)',
+      'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+    ])
+      expect(a.isAutomated(nav({ userAgent })), userAgent).toBe(true);
+  });
+
+  it('queues and sends nothing from an automated browser', async () => {
+    vi.stubGlobal('navigator', nav({ webdriver: true }));
+    const a = await load('G-TEST123');
+    a.track('changes_open', { year: 1914 });
+    a.initAnalytics('year');
+    a.trackPageview(1914);
+    a.reportError('error', 'boom');
+    await loadGa();
+    expect(initialize).not.toHaveBeenCalled();
+    expect(gtag).not.toHaveBeenCalled();
+    expect(a.__pending()).toEqual([]);
+  });
+
+  it('stops counting a browser that opened a page with ?analytics=off, until ?analytics=on', async () => {
+    window.history.replaceState(null, '', '/year/1914?analytics=off');
+    let a = await load('G-TEST123');
+    a.initAnalytics('year');
+    a.trackPageview(1914);
+    await loadGa();
+    expect(initialize).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem(a.OPT_OUT_KEY)).toBe('off');
+
+    // Remembered on later visits without the parameter.
+    window.history.replaceState(null, '', '/year/1920');
+    a = await load('G-TEST123');
+    a.initAnalytics('year');
+    a.trackPageview(1920);
+    await loadGa();
+    expect(initialize).not.toHaveBeenCalled();
+    expect(a.__pending()).toEqual([]);
+
+    window.history.replaceState(null, '', '/year/1920?analytics=on');
+    a = await load('G-TEST123');
+    a.initAnalytics('year');
+    a.trackPageview(1920);
+    await loadGa();
+    expect(initialize).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem(a.OPT_OUT_KEY)).toBeNull();
+  });
+
+  it('waits for somebody to look at a background tab before loading GA', async () => {
+    setVisibility('hidden');
+    const a = await load('G-TEST123');
+    a.initAnalytics('year');
+    a.trackPageview(1914);
+    await loadGa();
+    // A tab restored or opened behind another, never looked at: no visit.
+    expect(initialize).not.toHaveBeenCalled();
+    expect(a.__pending()).toHaveLength(1);
+
+    setVisibility('visible');
+    await vi.runAllTimersAsync();
+    await Promise.resolve();
+    await vi.runAllTimersAsync();
+    expect(initialize).toHaveBeenCalledTimes(1);
+    expect(gtag).toHaveBeenCalledWith(
+      'event',
+      'page_view',
+      expect.objectContaining({ year: 1914 }),
+    );
+  });
+
+  it('knows when the page was in the background, so those timings are left out', async () => {
+    const a = await load('G-TEST123');
+    a.initAnalytics('year');
+    expect(a.wasHiddenSince(0)).toBe(false);
+    vi.spyOn(performance, 'now').mockReturnValue(5000);
+    setVisibility('hidden');
+    expect(a.wasHiddenSince(0)).toBe(true);
+    setVisibility('visible');
+    // Hidden at 5 s: a timing that began before then spans it.
+    expect(a.wasHiddenSince(0)).toBe(true);
+    expect(a.wasHiddenSince(4000)).toBe(true);
+    expect(a.wasHiddenSince(6000)).toBe(false);
+    vi.restoreAllMocks();
+  });
+
+  it('treats a page that started in the background as hidden from the navigation', async () => {
+    setVisibility('hidden');
+    const a = await load('G-TEST123');
+    a.initAnalytics('year');
+    setVisibility('visible');
+    expect(a.wasHiddenSince(0)).toBe(true);
   });
 });

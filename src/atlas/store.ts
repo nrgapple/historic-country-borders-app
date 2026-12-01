@@ -211,7 +211,7 @@ export const actions = {
   ) {
     const name = place?.trim() || null;
     if (name && report)
-      track('country_select', { name, year: state.year, source });
+      track('country_select', { name, year: state.year, via: source });
     writePlace(name ?? undefined);
     set({ place: name });
   },

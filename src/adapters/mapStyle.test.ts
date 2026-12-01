@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import manifest from '@repo/data/map-fonts.json';
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import { DEFAULT_SETTINGS } from '../atlas/settings';
+import { dependsOnFeatureState } from '../lib/featureStatePaint';
 import {
   createStyle,
   LAYER,
@@ -251,5 +252,79 @@ describe('Modern textbook style (theme B)', () => {
       legendEntries(drawn, 'classic').map((e) => e.id),
     );
     expect(b[0].symbol).toMatchObject({ edge: '#1B5CA6', hatch: true });
+  });
+});
+
+describe('both themes on a live map', () => {
+  const statePaint = (layers: ReturnType<typeof styledLayers>) =>
+    layers.flatMap((l) =>
+      Object.entries(l.paint ?? {})
+        .filter(([, v]) => dependsOnFeatureState(v))
+        .map(([k]) => `${l.id}.${k}`),
+    );
+
+  it('are valid styles at every fill-opacity preference', () => {
+    // 0.8 and above gave B a fill opacity over 1: MapLibre rejected the
+    // whole style and the map stayed blank.
+    for (const theme of ['classic', 'textbook'] as const)
+      for (let step = 2; step <= 20; step++) {
+        const countryOpacity = step / 20;
+        const style = createStyle({
+          origin: '',
+          settings: { ...DEFAULT_SETTINGS, countryOpacity },
+          lowPower: false,
+          theme,
+        });
+        expect(
+          validateStyleMin(style).map((e) => e.message),
+          `${theme} at ${countryOpacity}`,
+        ).toEqual([]);
+      }
+  });
+
+  it('follow the selection’s feature-state with the same paint properties', () => {
+    // A property that reads feature-state in one theme and not in the other
+    // makes MapLibre throw when the theme switches with a place selected
+    // (src/lib/featureStatePaint.ts).
+    const selected = { id: 3, name: 'Castile', dependencyIds: [4] };
+    for (const lowPower of [false, true])
+      for (const sel of [null, selected])
+        for (const relief of [false, true])
+          for (const settings of [
+            DEFAULT_SETTINGS,
+            {
+              ...DEFAULT_SETTINGS,
+              countryOpacity: 1,
+              borderThickness: 0,
+              showLabels: false,
+            },
+          ]) {
+            const o = styleOptions(settings, lowPower, sel);
+            const a = statePaint(styledLayers('classic', o, relief));
+            const b = statePaint(styledLayers('textbook', o, relief));
+            expect(a.length).toBeGreaterThan(0);
+            expect(b).toEqual(a);
+          }
+  });
+
+  it('stay valid with the properties that were aligned', () => {
+    const o = styleOptions(DEFAULT_SETTINGS, false);
+    for (const theme of ['classic', 'textbook'] as const) {
+      const style = createStyle({
+        origin: '',
+        settings: DEFAULT_SETTINGS,
+        lowPower: false,
+        theme,
+      });
+      expect(style.layers).toEqual(styledLayers(theme, o));
+      expect(validateStyleMin(style)).toEqual([]);
+    }
+    // B's fill opacity does not depend on the selection; Classic's does.
+    const fill = styledLayers('textbook', o).find(
+      (l) => l.id === LAYER.territoryFill,
+    )!;
+    expect(dependsOnFeatureState(fill.paint?.['fill-opacity' as never])).toBe(
+      true,
+    );
   });
 });

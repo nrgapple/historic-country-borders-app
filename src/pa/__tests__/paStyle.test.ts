@@ -5,6 +5,10 @@ import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import manifest from '@repo/data/map-fonts.json';
 import { DEFAULT_SETTINGS, type Settings } from '../../atlas/settings';
 import {
+  dependsOnFeatureState,
+  keepStateBinder,
+} from '../../lib/featureStatePaint';
+import {
   BASEMAP_ATTRIBUTION,
   createPaStyle,
   districtFillOpacity,
@@ -13,6 +17,7 @@ import {
   PA_LAYER,
   PA_SOURCE,
 } from '../paStyle';
+import { COLOUR_BY } from '../colourBy';
 import { districtFill, districtPalette } from '../palette';
 
 const require = createRequire(import.meta.url);
@@ -129,10 +134,13 @@ describe('Pennsylvania Classic-atlas style', () => {
     expect(JSON.stringify(fill('football')['fill-color'])).toContain('"f"');
     expect(JSON.stringify(fill('piaa')['fill-color'])).toContain('"p"');
     expect(JSON.stringify(fill('enrollment')['fill-color'])).toContain('"e"');
-    expect(JSON.stringify(fill('football')['fill-color'])).not.toContain(
-      'selected',
-    );
-    expect(fill('football')['fill-opacity']).toBe(0.8);
+    // (Written as following the selection, with the same value either way:
+    // src/lib/featureStatePaint.ts.)
+    const [, , whenSelected, otherwise] = fill('football')[
+      'fill-color'
+    ] as unknown[];
+    expect(whenSelected).toEqual(otherwise);
+    expect(fill('football')['fill-opacity']).toEqual(keepStateBinder(0.8));
   });
 
   it('shows the hatch, the PIAA numbers and the second name line only in their modes', () => {
@@ -202,6 +210,31 @@ describe('Pennsylvania Modern-textbook style', () => {
         expect(checkStyleFontstacks(b, manifest)).toEqual([]);
         expect(b.layers.map((l) => l.id)).toEqual(a.layers.map((l) => l.id));
       }
+  });
+
+  it('follows the selection’s feature-state with the same paint properties as Classic', () => {
+    // Otherwise a theme switch with a district selected makes MapLibre throw
+    // (src/lib/featureStatePaint.ts).
+    const statePaint = (style: ReturnType<typeof styleFor>) =>
+      style.layers.flatMap((l) =>
+        Object.entries(l.paint ?? {})
+          .filter(([, v]) => dependsOnFeatureState(v))
+          .map(([k]) => `${l.id}.${k}`),
+      );
+    const expected = statePaint(both()[0]);
+    expect(expected.length).toBeGreaterThan(0);
+    for (const paColourBy of COLOUR_BY)
+      for (const changes of [{}, { showLabels: false }, { borderThickness: 0 }])
+        for (const selected of [null, 3])
+          for (const style of both({ ...changes, paColourBy }, selected)) {
+            expect(statePaint(style)).toEqual(expected);
+            expect(
+              validateStyleMin({
+                ...style,
+                glyphs: 'http://x/{fontstack}/{range}.pbf',
+              }),
+            ).toEqual([]);
+          }
   });
 
   it('keeps the street basemap: streets, highways and names stay visible in B', () => {

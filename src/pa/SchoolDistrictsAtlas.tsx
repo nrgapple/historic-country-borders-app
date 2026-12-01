@@ -168,7 +168,7 @@ function PaApp() {
       }
       const match = districts.find((d) => d.NAME === option.name);
       if (!match) return;
-      track('district_select', { name: match.NAME, source: 'finder' });
+      track('district_select', { name: match.NAME, via: 'finder' });
       actions.select(match.NAME);
       actions.frame(match.bbox);
     },
