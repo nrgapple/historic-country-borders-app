@@ -86,9 +86,9 @@ Seven saved reports in GA (Reports → Library, all prefixed "HB"), built 2026-1
 | [HB Traffic quality](https://analytics.google.com/analytics/web/#/a188190791p260086892/reports/explorer?params=_u..nav%3Dmaui&r=16451260755)    | Does the traffic look human?                    | Sessions, engagement rate and events per session by city, browser, operating system and screen resolution. It cannot show sessions with no `map_ready`.                                                                                   |
 | [HB Visitor funnel](https://analytics.google.com/analytics/web/#/a188190791p260086892/reports/explorer?params=_u..nav%3Dmaui&r=16451165464)     | How far do visitors get?                        | Session start → `map_ready` → `year_change` → `country_select` → `changes_open` or `link_copy`, by device. Also an [Exploration](https://analytics.google.com/analytics/web/#/analysis/a188190791p260086892/edit/0KboMzjGS0alLq86OrlI1g). |
 
-They are not in GA's left navigation yet: the collection "Historic Borders" exists in the Library as an empty draft. To finish it, open the collection, choose Edit collection, drag the seven HB reports into its topic, save, and publish.
+They are in GA's left navigation under Reports → Historic Borders → Site analytics (collection published 2026-11-30). The collection editor only accepts a real drag-and-drop: to add a report, open the Library, choose Edit collection on the "Historic Borders" card, drag the report into the topic, and save.
 
-Property settings as read on 2026-11-30: event data retention is 2 months (Explorations reach back no further; standard reports are unaffected), Google signals is off, history-based page views are off, and an "Internal Traffic" data filter exists in the Testing state, so it filters nothing.
+Property settings as read on 2026-11-30: event data retention is 14 months (raised from 2 that day; Explorations reach back no further than the retained data, standard reports are unaffected), Google signals is off, history-based page views are off, and an "Internal Traffic" data filter exists in the Testing state, so it filters nothing.
 
 ## Reading the data (agents)
 
