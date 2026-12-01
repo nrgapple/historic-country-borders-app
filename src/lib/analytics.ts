@@ -80,6 +80,10 @@ export interface Events {
   /** The one-time "tap a place" hint appeared (src/atlas/useSelectHint.ts). */
   select_hint: Record<string, never>;
   link_copy: { outcome: 'copied' | 'manual' };
+  /** The tip link was followed (it opens another site). */
+  support_click: { via: 'about' | 'prompt' };
+  /** The one-time tip card over the map appeared, or "Not now" closed it. */
+  support_prompt: { outcome: 'shown' | 'dismissed' };
   /** Every send attempt: `sent`, or `failed` with why (never the text). */
   feedback_submit: {
     outcome: 'sent' | 'failed';

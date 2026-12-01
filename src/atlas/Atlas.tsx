@@ -5,6 +5,7 @@ import PlacePanel from '../components/PlacePanel';
 import SettingsPanel from '../components/SettingsPanel';
 import { initAnalytics, track, trackPageview } from '../lib/analytics';
 import AboutDialog from '../components/AboutDialog';
+import SupportPrompt from '../components/SupportPrompt';
 import FeedbackDialog from '../components/FeedbackDialog';
 import MapStatus from '../components/MapStatus';
 import SelectHint from '../components/SelectHint';
@@ -258,6 +259,8 @@ function AtlasApp() {
         {!focusMode && !place && (
           <ChangesSummary context={yearContext.value} year={year} />
         )}
+
+        {!focusMode && <SupportPrompt hold={welcomeOpen || overlay !== null} />}
       </main>
 
       <FeedbackDialog />

@@ -399,8 +399,14 @@
 }
 
 :root[data-theme='textbook'] .field__hint,
-:root[data-theme='textbook'] .field__optional {
+:root[data-theme='textbook'] .field__optional,
+:root[data-theme='textbook'] .support__text {
   font-style: normal;
+}
+
+/* The footer's tint follows the sheet's rounded corners. */
+:root[data-theme='textbook'] .dialog__footer {
+  border-radius: 0 0 11px 11px;
 }
 
 :root[data-theme='textbook'] .segmented {
@@ -450,6 +456,7 @@
 }
 
 :root[data-theme='textbook'] .changes-summary,
+:root[data-theme='textbook'] .support-prompt,
 :root[data-theme='textbook'] .welcome,
 :root[data-theme='textbook'] .select-hint,
 :root[data-theme='textbook'] .banner {
