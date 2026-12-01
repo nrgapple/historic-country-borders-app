@@ -22,7 +22,7 @@ jobs:
     env:
       # Optional Google Analytics ID, baked into the static bundle.
       PUBLIC_GA_FOUR: ${{ vars.NEXT_PUBLIC_GA_FOUR }}
-      # Optional tip link shown in About → Support.
+      # Optional tip link shown at the foot of About.
       PUBLIC_SUPPORT_URL: ${{ vars.PUBLIC_SUPPORT_URL }}
     steps:
       - uses: actions/checkout@v4

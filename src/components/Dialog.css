@@ -70,16 +70,72 @@
   margin-top: 14px;
 }
 
-.about__section h3 {
-  margin: 18px 0 6px;
-  font: 700 14px/1.2 var(--font-sc);
-  letter-spacing: 0.14em;
-  color: var(--ink-2);
+/* About: the reference material is collapsed topics, one open at a time.
+   The sheet hangs from the top so opening a topic grows it downward
+   instead of re-centring it. */
+.about.dialog--modal {
+  margin-top: min(12dvh, 96px);
 }
 
-.about__section p {
+.about__topics {
+  margin-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.about__section {
+  border-bottom: 1px solid var(--hair);
+}
+
+.about__section:last-child {
+  border-bottom: 0;
+}
+
+.about__section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.about__section summary::-webkit-details-marker {
+  display: none;
+}
+
+.about__section h3 {
+  margin: 0;
+  font: 700 15px/1.2 var(--font-sc);
+  letter-spacing: 0.12em;
+}
+
+.about__section summary svg {
+  flex: none;
+  color: var(--ink-2);
+  transition: transform 0.15s;
+}
+
+.about__section[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.about__section summary:hover h3,
+.about__section[open] h3 {
+  color: var(--accent);
+}
+
+.about__content {
+  padding: 0 0 14px;
+}
+
+.about__content p {
   margin: 0 0 8px;
   font-size: 16px;
+}
+
+.about__content > :last-child {
+  margin-bottom: 0;
 }
 
 .link-list {
@@ -87,17 +143,30 @@
   padding-left: 1.1em;
 }
 
-/* About → Support: one sentence and a link out (src/lib/support.ts). */
-.support__body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
+/* About's footer: one line and a link out (src/lib/support.ts). */
+.dialog__footer {
+  flex: none;
+  padding: 10px 16px 10px 20px;
+  border-top: 1px solid var(--hair);
+  background: var(--paper);
 }
 
-.support__body p {
-  flex: 1 1 17rem;
+.support {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.support__text {
+  flex: 1 1 6rem;
   margin: 0;
+  font: italic 400 15px/1.35 var(--font-serif);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.support__short {
+  display: none;
 }
 
 .support__link {
@@ -113,6 +182,27 @@
 .support__site {
   font-weight: 500;
   color: var(--ink-2);
+}
+
+/* Phones: the short form, so the strip stays one row. */
+@media (max-width: 519px) {
+  .support__long {
+    display: none;
+  }
+
+  .support__short {
+    display: inline;
+  }
+
+  .support__site {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .shortcuts {

@@ -3,6 +3,7 @@ import Toolbar, { Brand, RestoreControlsButton } from '../components/Toolbar';
 import PlacePanel from '../components/PlacePanel';
 import SettingsPanel from '../components/SettingsPanel';
 import AboutDialog from '../components/AboutDialog';
+import SupportPrompt from '../components/SupportPrompt';
 import FeedbackDialog from '../components/FeedbackDialog';
 import MapStatus from '../components/MapStatus';
 import PlaceFinder from '../components/PlaceFinder';
@@ -294,6 +295,8 @@ function PaApp() {
             places: © OpenStreetMap contributors (ODbL), Protomaps
           </p>
         )}
+
+        {!focusMode && <SupportPrompt hold={overlay !== null} />}
 
         {focusMode && (
           <>

@@ -1,9 +1,10 @@
 /**
- * The optional tip link in About (docs/product/DECISIONS.md, "No advertising;
- * an optional tip link").
+ * The optional tip link, shown at the foot of About and once to returning
+ * visitors (docs/product/DECISIONS.md, "No advertising; an optional tip
+ * link").
  *
  * `PUBLIC_SUPPORT_URL` is baked into the static bundle. Without it, or with
- * anything but an https URL, About shows no Support section. It is a plain
+ * anything but an https URL, neither appears. It is a plain
  * link: no third-party script, embed or image is loaded.
  */
 export interface SupportLink {

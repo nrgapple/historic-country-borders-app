@@ -234,13 +234,17 @@ Observed (Google Analytics, 2026-11-18 to 11-30, a small sample): about 1,700 se
 
 Assumptions: one non-personalized ad slot would earn about $0.50–$6 per 1,000 sessions, so $2–26 a month today. AdSense forbids timed ad refresh, students rule out personalized ads (Google's 2019 experiment measured 52% less revenue without personalization), and ads need cookie consent in the EEA, UK and Switzerland. School filters often block ad hosts, and an ad-free, tracker-light site is easier for schools to approve.
 
-Decision: no advertising. About gains an optional Support section: one sentence and a link to a tip page (Ko-fi), shown only when the build has an https `PUBLIC_SUPPORT_URL` (repository variable of the same name). It is a plain link in a new tab: no third-party script, embed, image or cookie, and nothing on the map itself. `support_click` counts its use (docs/ANALYTICS.md).
+Decision: no advertising. About gains an optional strip at its foot: one sentence and a link to a tip page (Ko-fi), shown only when the build has an https `PUBLIC_SUPPORT_URL` (repository variable of the same name). It is a plain link in a new tab: no third-party script, embed, image or cookie, and nothing on the map itself. `support_click` counts its use (docs/ANALYTICS.md).
+
+A returning visitor is asked once: on the third day a device opens the site, twenty seconds in, a small card at the top right of the map says the site is free and offers the same link and “Not now”. It does not take focus or block the map, waits while a dialog or the welcome is open, never appears in focus (projector) mode, and is recorded as asked the moment it appears, so it never returns on that device. The day count lives in `localStorage` (`historic-borders-support`) and is not sent anywhere; where storage is blocked the card is never shown. `support_prompt` counts it.
+
+About itself was one long scroll, so its reference material (sources and accuracy, keyboard shortcuts, privacy, fonts, more links) is now collapsed topics, one open at a time; the introduction and the tour links stay in view. Nothing was removed: the sources and accuracy text is one tap away, and the attribution line on the map is unchanged.
 
 Constraints kept: free tier, static-only, no request-time compute, no new third-party requests, privacy notice unchanged ("no advertising features" stays true).
 
 Success signal: any `support_click` events and tips at all; there is no revenue target. Revisit advertising only if traffic holds at 50,000 sessions a month for three consecutive months, and then keep it off phones and focus mode and contextual only.
 
-Rollback: delete the repository variable (the section disappears on the next deploy) or revert the commit.
+Rollback: delete the repository variable (the strip and the card disappear on the next deploy) or revert the commit.
 
 ## Deferred
 
