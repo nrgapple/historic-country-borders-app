@@ -9,6 +9,8 @@ interface DialogProps {
   /** Modal dialogs dim the page; non-modal panels keep the map visible. */
   modal?: boolean;
   className?: string;
+  /** Stays in view below the scrolling body. */
+  footer?: ReactNode;
   children: ReactNode;
 }
 
@@ -23,6 +25,7 @@ export default function Dialog({
   title,
   modal = true,
   className,
+  footer,
   children,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -92,6 +95,7 @@ export default function Dialog({
             </button>
           </header>
           <div className="dialog__body">{children}</div>
+          {footer && <footer className="dialog__footer">{footer}</footer>}
         </div>
       )}
     </dialog>

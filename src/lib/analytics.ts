@@ -77,6 +77,10 @@ export interface Events {
   changes_open: { year: number };
   wiki_summary: { outcome: 'loaded' | 'missing' | 'error' };
   link_copy: { outcome: 'copied' | 'manual' };
+  /** The tip link was followed (it opens another site). */
+  support_click: { via: 'about' | 'prompt' };
+  /** The one-time tip card over the map appeared, or "Not now" closed it. */
+  support_prompt: { outcome: 'shown' | 'dismissed' };
   /** Every send attempt: `sent`, or `failed` with why (never the text). */
   feedback_submit: {
     outcome: 'sent' | 'failed';

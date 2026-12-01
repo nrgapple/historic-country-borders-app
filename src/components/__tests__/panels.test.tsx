@@ -497,6 +497,67 @@ describe('AboutDialog', () => {
       screen.getByText('Pan the map (when the map is focused)'),
     ).toBeInTheDocument();
   });
+
+  it('folds the reference material into topics that start closed', () => {
+    openAbout({ shortcuts: [{ keys: ['Esc'], action: 'Close' }] });
+    const topics = [
+      'Sources and accuracy',
+      'Keyboard shortcuts',
+      'Privacy',
+      'Fonts',
+      'More maps and links',
+    ].map((name) => screen.getByRole('heading', { name }).closest('details'));
+    for (const topic of topics) {
+      expect(topic).not.toBeNull();
+      expect(topic).not.toHaveAttribute('open');
+      // One shared name: the browser keeps a single topic open.
+      expect(topic).toHaveAttribute('name', 'about-topic');
+    }
+    expect(topics[0]).toContainElement(screen.getByText('Fixture sources'));
+  });
+
+  it('leaves out the keyboard topic when a page has no shortcuts', () => {
+    openAbout({});
+    expect(
+      screen.queryByRole('heading', { name: 'Keyboard shortcuts' }),
+    ).not.toBeInTheDocument();
+  });
+
+  describe('support link', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('is absent until a support link is configured', () => {
+      openAbout({});
+      expect(screen.queryByText(/Tips help keep it going/)).toBeNull();
+      expect(
+        screen.queryByRole('link', { name: /Leave a tip/ }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('ignores a link that is not https', () => {
+      vi.stubEnv('PUBLIC_SUPPORT_URL', 'javascript:alert(1)');
+      openAbout({});
+      expect(
+        screen.queryByRole('link', { name: /Leave a tip/ }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('sits below the topics, opens the tip page in a new tab and counts the click', () => {
+      vi.stubEnv('PUBLIC_SUPPORT_URL', 'https://ko-fi.com/example');
+      vi.mocked(track).mockClear();
+      openAbout({});
+      expect(screen.getByText(/Tips help keep it going/)).toBeInTheDocument();
+      const link = screen.getByRole('link', { name: 'Leave a tip on Ko-fi' });
+      expect(link.closest('footer')).not.toBeNull();
+      expect(link.closest('details')).toBeNull();
+      expect(link).toHaveAttribute('href', 'https://ko-fi.com/example');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      link.addEventListener('click', (event) => event.preventDefault());
+      fireEvent.click(link);
+      expect(track).toHaveBeenCalledWith('support_click', { via: 'about' });
+    });
+  });
 });
 
 describe('Brand', () => {

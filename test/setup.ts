@@ -1,8 +1,14 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
+import { afterEach, beforeEach, vi } from 'vitest';
 
 afterEach(() => cleanup());
+
+// CI sets the deployment's tip link for the build, in the same job that runs
+// these tests. Unit tests start without one; a test that needs one stubs it.
+beforeEach(() => {
+  vi.stubEnv('PUBLIC_SUPPORT_URL', '');
+});
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
