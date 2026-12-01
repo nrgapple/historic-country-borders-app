@@ -121,6 +121,38 @@ describe('Cloudflare feedback function', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  it('stores a message sent without a rating', async () => {
+    const airtable = {
+      FEEDBACK_RATE_LIMITER: limiter(),
+      AIRTABLE_PERSONAL_ACCESS_TOKEN: 'token',
+      AIRTABLE_BASE_ID: 'base',
+      AIRTABLE_TABLE_NAME: 'Feedback',
+    };
+    const sentFields = (call: number) =>
+      JSON.parse(String(vi.mocked(fetch).mock.calls[call][1]?.body)).records[0]
+        .fields as Record<string, unknown>;
+    vi.mocked(fetch).mockResolvedValue({ ok: true } as Response);
+
+    // Airtable rejects a record whose single-select value is an empty
+    // string, so an unrated submission must not send the field at all.
+    const unrated = await invoke(
+      request({ ...payload, rate: '', message: 'No rating, just a note' }),
+      airtable,
+    );
+    expect(unrated.status).toBe(200);
+    expect(sentFields(0)).not.toHaveProperty('Rating');
+    expect(sentFields(0)).toMatchObject({
+      'Feedback ID': 'feedback-id',
+      Message: 'No rating, just a note',
+      'Visitor ID': 'visitor-1',
+      Environment: 'Production',
+    });
+
+    const rated = await invoke(request(), airtable);
+    expect(rated.status).toBe(200);
+    expect(sentFields(1)).toMatchObject({ Rating: 'nice' });
+  });
+
   it('strictly limits the twenty-first request in one Durable Object window', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-09-03T00:00:00Z'));

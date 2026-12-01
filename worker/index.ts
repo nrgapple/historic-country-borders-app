@@ -266,7 +266,10 @@ export async function handleFeedback(
                 fields: {
                   'Feedback ID': id,
                   Timestamp: timestamp,
-                  Rating: payload.rate,
+                  // Rating is optional in the form. Airtable rejects the
+                  // whole record for an empty single-select value, which
+                  // lost every unrated message, so leave the field out.
+                  ...(payload.rate ? { Rating: payload.rate } : {}),
                   'Visitor ID': payload.visitorId,
                   Environment:
                     (body.metadata as { dev?: unknown } | undefined)?.dev ===
