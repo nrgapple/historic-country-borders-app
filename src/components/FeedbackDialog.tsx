@@ -18,6 +18,9 @@ const RATINGS: Array<{ value: Rating; label: string }> = [
   { value: 'nice', label: 'Good' },
 ];
 
+/** Sent as the visitor id when the fingerprint is unavailable. */
+export const NO_FINGERPRINT = 'unavailable';
+
 type Status =
   | { kind: 'idle' }
   | { kind: 'sending' }
@@ -49,9 +52,11 @@ export default function FeedbackDialog({
 }: FeedbackDialogProps) {
   const { overlay, closeOverlay } = useChrome();
   const open = overlay === 'feedback';
-  // Fingerprinting is an abuse control for this optional form only; its code
-  // loads after a visitor opens the dialog.
-  const visitorId = useFingerPrint(open);
+  // Fingerprinting labels repeat senders for this optional form only; its code
+  // loads after a visitor opens the dialog. Sending never waits for it: a
+  // content blocker or a slow phone would otherwise leave Send disabled with
+  // no explanation. The Worker rate-limits by address, not by this id.
+  const visitorId = useFingerPrint(open) ?? NO_FINGERPRINT;
   const [rating, setRating] = useState<Rating | null>(null);
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
@@ -70,7 +75,7 @@ export default function FeedbackDialog({
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if ((!rating && !hasMessage) || !visitorId) return;
+    if (!rating && !hasMessage) return;
     setStatus({ kind: 'sending' });
     const sent = {
       rating: rating ?? 'none',
@@ -207,11 +212,7 @@ export default function FeedbackDialog({
             <button
               type="submit"
               className="button button--primary"
-              disabled={
-                (!rating && !hasMessage) ||
-                !visitorId ||
-                status.kind === 'sending'
-              }
+              disabled={(!rating && !hasMessage) || status.kind === 'sending'}
             >
               {status.kind === 'sending' ? 'Sending…' : 'Send feedback'}
             </button>

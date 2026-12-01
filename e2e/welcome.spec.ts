@@ -100,6 +100,47 @@ test('a shared place link keeps its first view until the visitor moves on', asyn
   await expect(page.getByRole('dialog', { name: WELCOME })).toBeVisible();
 });
 
+test('on a phone, changing the year gives the map back and says it can be tapped', async ({
+  page,
+}) => {
+  const HINT = 'a place on the map to read about it';
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/year/1914');
+  await mapReady(page);
+  await expect(page.getByRole('dialog', { name: WELCOME })).toBeVisible();
+  await expect(page.getByText(HINT)).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Next year: 1920 AD' }).click();
+  await expect(page.getByRole('dialog', { name: WELCOME })).toHaveCount(0);
+
+  // Without WebGL 2 (some CI browsers) there is no map to tap, so no hint.
+  const hasWebGL2 = await page.evaluate(() =>
+    Boolean(document.createElement('canvas').getContext('webgl2')),
+  );
+  if (!hasWebGL2) {
+    await mapReady(page);
+    await page.waitForTimeout(500);
+    await expect(page.getByText(HINT)).toHaveCount(0);
+    test.skip(true, 'No WebGL 2 here; the welcome closing was verified.');
+  }
+  // The hint waits for the new year to draw.
+  await expect(page.getByText(HINT)).toBeVisible({ timeout: 30_000 });
+
+  // The hint goes once a place is selected, and stays away after that.
+  await page.getByRole('button', { name: 'Find a place' }).click();
+  await page.getByRole('combobox', { name: 'Find a place' }).fill('Germ');
+  await page.getByRole('option', { name: /^Germany/ }).click();
+  await expect(page.getByText(HINT)).toHaveCount(0);
+  await page.reload();
+  await mapReady(page);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Next year/ }).click();
+  await mapReady(page);
+  await page.waitForTimeout(500);
+  await expect(page.getByText(HINT)).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: WELCOME })).toHaveCount(0);
+});
+
 test('projector mode hides the welcome and never brings it back by itself', async ({
   page,
 }) => {

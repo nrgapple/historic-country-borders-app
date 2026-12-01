@@ -458,6 +458,7 @@
 :root[data-theme='textbook'] .changes-summary,
 :root[data-theme='textbook'] .support-prompt,
 :root[data-theme='textbook'] .welcome,
+:root[data-theme='textbook'] .select-hint,
 :root[data-theme='textbook'] .banner {
   border: 1px solid var(--hair);
   outline: 0;
@@ -467,6 +468,7 @@
 
 :root[data-theme='textbook'] .changes-summary__note,
 :root[data-theme='textbook'] .welcome__lede,
+:root[data-theme='textbook'] .select-hint,
 :root[data-theme='textbook'] .map-loading__message {
   font-style: normal;
 }

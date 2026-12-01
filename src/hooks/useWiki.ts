@@ -110,7 +110,9 @@ export const fetchWikiSummary = async (
       !page.extract.trim() ||
       typeof page.title !== 'string'
     ) {
-      track('wiki_summary', { outcome: 'missing' });
+      // The name is the map's own label for the territory, not typed text:
+      // it says which summaries to supply.
+      track('wiki_summary', { outcome: 'missing', name: title });
       return null;
     }
     track('wiki_summary', { outcome: 'loaded' });
