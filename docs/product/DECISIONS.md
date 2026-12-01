@@ -228,6 +228,20 @@ Decision: a new press replaces a stale one without committing it; the tracked po
 
 Rollback: revert the commit; the earlier behaviour returns with its `timeline_press_ignored` report.
 
+### No advertising; an optional tip link (2026-11-30)
+
+Observed (Google Analytics, 2026-11-18 to 11-30, a small sample): about 1,700 sessions; after a two-day spike, about 140 sessions a day (roughly 4,300 a month). The United States is 36% of sessions, the EEA, UK and Switzerland 23–27%, phones 54%. Search traffic is close to zero. Hosting is on a free tier, so there is no running cost for ads to cover.
+
+Assumptions: one non-personalized ad slot would earn about $0.50–$6 per 1,000 sessions, so $2–26 a month today. AdSense forbids timed ad refresh, students rule out personalized ads (Google's 2019 experiment measured 52% less revenue without personalization), and ads need cookie consent in the EEA, UK and Switzerland. School filters often block ad hosts, and an ad-free, tracker-light site is easier for schools to approve.
+
+Decision: no advertising. About gains an optional Support section: one sentence and a link to a tip page (Ko-fi), shown only when the build has an https `PUBLIC_SUPPORT_URL` (repository variable of the same name). It is a plain link in a new tab: no third-party script, embed, image or cookie, and nothing on the map itself. `support_click` counts its use (docs/ANALYTICS.md).
+
+Constraints kept: free tier, static-only, no request-time compute, no new third-party requests, privacy notice unchanged ("no advertising features" stays true).
+
+Success signal: any `support_click` events and tips at all; there is no revenue target. Revisit advertising only if traffic holds at 50,000 sessions a month for three consecutive months, and then keep it off phones and focus mode and contextual only.
+
+Rollback: delete the repository variable (the section disappears on the next deploy) or revert the commit.
+
 ## Deferred
 
 ### Domain cutover

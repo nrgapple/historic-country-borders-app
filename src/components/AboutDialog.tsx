@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 import Dialog from './Dialog';
+import Icon from './Icon';
 import { useChrome } from '../atlas/hooks';
 import { FONT_LICENSES } from '../adapters/glyphs';
+import { track } from '../lib/analytics';
+import { supportLink } from '../lib/support';
 
 export const REPOSITORY_URL =
   'https://github.com/nrgapple/historic-country-borders-app';
@@ -33,6 +36,7 @@ export default function AboutDialog({
   onWelcome,
 }: AboutDialogProps) {
   const { overlay, closeOverlay } = useChrome();
+  const support = supportLink();
 
   return (
     <Dialog
@@ -120,6 +124,31 @@ export default function AboutDialog({
           features, and nothing you type is sent.
         </p>
       </section>
+
+      {support && (
+        <section className="about__section support">
+          <h3>Support</h3>
+          <div className="support__body">
+            <p>
+              Historic Borders is free, with no ads and no accounts. If it has
+              been useful to you or your class, a small tip helps keep it going.
+            </p>
+            <a
+              className="button support__link"
+              href={support.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('support_click', {})}
+            >
+              <Icon name="heart" size={16} />
+              <span>
+                Leave a tip{' '}
+                <span className="support__site">on {support.site}</span>
+              </span>
+            </a>
+          </div>
+        </section>
+      )}
 
       <section className="about__section">
         <h3>More</h3>

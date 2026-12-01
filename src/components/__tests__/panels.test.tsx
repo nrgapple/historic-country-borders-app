@@ -497,6 +497,45 @@ describe('AboutDialog', () => {
       screen.getByText('Pan the map (when the map is focused)'),
     ).toBeInTheDocument();
   });
+
+  describe('Support', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('is absent until a support link is configured', () => {
+      openAbout({});
+      expect(
+        screen.queryByRole('heading', { name: 'Support' }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('link', { name: /Leave a tip/ }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('ignores a link that is not https', () => {
+      vi.stubEnv('PUBLIC_SUPPORT_URL', 'javascript:alert(1)');
+      openAbout({});
+      expect(
+        screen.queryByRole('link', { name: /Leave a tip/ }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('links out to the tip page in a new tab and counts the click', () => {
+      vi.stubEnv('PUBLIC_SUPPORT_URL', 'https://ko-fi.com/example');
+      vi.mocked(track).mockClear();
+      openAbout({});
+      expect(
+        screen.getByRole('heading', { name: 'Support' }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(/free, with no ads/)).toBeInTheDocument();
+      const link = screen.getByRole('link', { name: 'Leave a tip on Ko-fi' });
+      expect(link).toHaveAttribute('href', 'https://ko-fi.com/example');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      link.addEventListener('click', (event) => event.preventDefault());
+      fireEvent.click(link);
+      expect(track).toHaveBeenCalledWith('support_click', {});
+    });
+  });
 });
 
 describe('Brand', () => {

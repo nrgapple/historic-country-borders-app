@@ -113,6 +113,9 @@ jobs:
       # browser tests load no third-party script and can never send test
       # traffic to the production property (docs/ANALYTICS.md).
       PUBLIC_GA_FOUR: ${{ github.event_name == 'push' && vars.NEXT_PUBLIC_GA_FOUR || '' }}
+      # Optional tip link shown in About → Support (a plain link, no script),
+      # so pull-request builds and their browser tests include it too.
+      PUBLIC_SUPPORT_URL: ${{ vars.PUBLIC_SUPPORT_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -87,6 +87,34 @@
   padding-left: 1.1em;
 }
 
+/* About → Support: one sentence and a link out (src/lib/support.ts). */
+.support__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.support__body p {
+  flex: 1 1 17rem;
+  margin: 0;
+}
+
+.support__link {
+  flex: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.support__link svg {
+  color: var(--accent);
+}
+
+.support__site {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
 .shortcuts {
   margin: 0;
 }
