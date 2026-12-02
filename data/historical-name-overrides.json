@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
   "purpose": "Reviewed corrections to upstream border and place names, applied by yarn data:refresh:historical before publishing, so the combined payloads and the split files both carry them. Each border entry matches exactly one source record per listed year by its exact source values; each place entry matches exactly one source place. Only mis-decoded text and typos confirmed against the cited source (and upstream's own spelling in other years) are corrected; variant spellings are left alone. See docs/HISTORICAL_DATA.md \"Reviewed name overrides\".",
-  "reviewedAt": "2026-11-18",
+  "reviewedAt": "2026-12-02",
   "borders": [
     {
       "years": [1994, 2000, 2010],
-      "match": { "NAME": "" },
+      "match": {
+        "NAME": ""
+      },
       "set": {
         "NAME": "Switzerland",
         "ABBREVN": "Switzerland",
@@ -17,21 +19,29 @@
     },
     {
       "years": [1994, 2000, 2010],
-      "match": { "NAME": "Switzerland" },
+      "match": {
+        "NAME": "Switzerland"
+      },
       "drop": "sliver",
       "source": "https://en.wikipedia.org/wiki/Switzerland",
       "note": "0.001 km² sliver near 7.285° E, 45.91° N that carried the Swiss name. Dropped once the real polygon is named; the sliver rule allows only records under 1 km² whose name another record still publishes."
     },
     {
       "years": [1914],
-      "match": { "NAME": "Kingfom of Italy" },
-      "set": { "NAME": "Kingdom of Italy" },
+      "match": {
+        "NAME": "Kingfom of Italy"
+      },
+      "set": {
+        "NAME": "Kingdom of Italy"
+      },
       "source": "https://en.wikipedia.org/wiki/Kingdom_of_Italy",
       "note": "Typo for Kingdom of Italy (1861–1946)."
     },
     {
       "years": [-323],
-      "match": { "NAME": "Teotihuac\ufffdn" },
+      "match": {
+        "NAME": "Teotihuac�n"
+      },
       "set": {
         "NAME": "Teotihuacán",
         "ABBREVN": "Teotihuacán",
@@ -43,7 +53,9 @@
     },
     {
       "years": [500, 600, 700],
-      "match": { "NAME": "Teotihuacàn" },
+      "match": {
+        "NAME": "Teotihuacàn"
+      },
       "set": {
         "NAME": "Teotihuacán",
         "ABBREVN": "Teotihuacán",
@@ -55,7 +67,9 @@
     },
     {
       "years": [-323],
-      "match": { "NAME": "Monte Alb\ufffdn" },
+      "match": {
+        "NAME": "Monte Alb�n"
+      },
       "set": {
         "NAME": "Monte Albán",
         "ABBREVN": "Monte Albán",
@@ -67,7 +81,9 @@
     },
     {
       "years": [500],
-      "match": { "NAME": "Monte Albàn" },
+      "match": {
+        "NAME": "Monte Albàn"
+      },
       "set": {
         "NAME": "Monte Albán",
         "ABBREVN": "Monte Albán",
@@ -79,7 +95,9 @@
     },
     {
       "years": [600, 700],
-      "match": { "NAME": "Monte Alb?n" },
+      "match": {
+        "NAME": "Monte Alb?n"
+      },
       "set": {
         "NAME": "Monte Albán",
         "ABBREVN": "Monte Albán",
@@ -91,14 +109,21 @@
     },
     {
       "years": [1100],
-      "match": { "NAME": "Aragón", "PARTOF": "Arag\ufffdn" },
-      "set": { "PARTOF": "Aragón" },
+      "match": {
+        "NAME": "Aragón",
+        "PARTOF": "Arag�n"
+      },
+      "set": {
+        "PARTOF": "Aragón"
+      },
       "source": "https://en.wikipedia.org/wiki/Kingdom_of_Arag%C3%B3n",
       "note": "PARTOF has ó lost to U+FFFD; the same record's NAME and SUBJECTO are Aragón."
     },
     {
       "years": [1530],
-      "match": { "NAME": "Cochimà" },
+      "match": {
+        "NAME": "Cochimà"
+      },
       "set": {
         "NAME": "Cochimí",
         "ABBREVN": "Cochimí",
@@ -106,11 +131,13 @@
         "PARTOF": "Cochimí"
       },
       "source": "https://en.wikipedia.org/wiki/Cochim%C3%AD",
-      "note": "UTF-8 í mis-decoded: NAME, ABBREVN and PARTOF read Cochimà and SUBJECTO reads CochimÃ\u00ad. Upstream spells it Cochimí in 1492."
+      "note": "UTF-8 í mis-decoded: NAME, ABBREVN and PARTOF read Cochimà and SUBJECTO reads CochimÃ­. Upstream spells it Cochimí in 1492."
     },
     {
       "years": [1600],
-      "match": { "NAME": "CochimÃ\u00ad" },
+      "match": {
+        "NAME": "CochimÃ­"
+      },
       "set": {
         "NAME": "Cochimí",
         "ABBREVN": "Cochimí",
@@ -122,7 +149,9 @@
     },
     {
       "years": [1783, 1800, 1880, 1900],
-      "match": { "NAME": "M?ori" },
+      "match": {
+        "NAME": "M?ori"
+      },
       "set": {
         "NAME": "Māori",
         "ABBREVN": "Māori",
@@ -134,14 +163,21 @@
     },
     {
       "years": [1815],
-      "match": { "NAME": "Maori", "ABBREVN": "M?ori" },
-      "set": { "ABBREVN": "Māori" },
+      "match": {
+        "NAME": "Maori",
+        "ABBREVN": "M?ori"
+      },
+      "set": {
+        "ABBREVN": "Māori"
+      },
       "source": "https://en.wikipedia.org/wiki/M%C4%81ori_people",
       "note": "ABBREVN has ā lost to a \"?\" fallback; NAME is Maori and is left as it is."
     },
     {
       "years": [1492, 1500],
-      "match": { "NAME": "Scottland" },
+      "match": {
+        "NAME": "Scottland"
+      },
       "set": {
         "NAME": "Scotland",
         "ABBREVN": "Scotland",
@@ -153,7 +189,9 @@
     },
     {
       "years": [1500],
-      "match": { "NAME": "Cherookee" },
+      "match": {
+        "NAME": "Cherookee"
+      },
       "set": {
         "NAME": "Cherokee",
         "ABBREVN": "Cherokee",
@@ -165,7 +203,9 @@
     },
     {
       "years": [1530, 1600, 1650, 1700, 1715],
-      "match": { "NAME": "Chtimacha" },
+      "match": {
+        "NAME": "Chtimacha"
+      },
       "set": {
         "NAME": "Chitimacha",
         "ABBREVN": "Chitimacha",
@@ -177,14 +217,21 @@
     },
     {
       "years": [1715],
-      "match": { "NAME": "Dutch East Indies", "SUBJECTO": "Neterlands" },
-      "set": { "SUBJECTO": "Netherlands" },
+      "match": {
+        "NAME": "Dutch East Indies",
+        "SUBJECTO": "Neterlands"
+      },
+      "set": {
+        "SUBJECTO": "Netherlands"
+      },
       "source": "https://en.wikipedia.org/wiki/Dutch_East_Indies",
       "note": "Typo in SUBJECTO; the Netherlands is a 1715 territory, so the Dutch East Indies now link to it as a dependency."
     },
     {
       "years": [-323, -300],
-      "match": { "NAME": "Zhow states" },
+      "match": {
+        "NAME": "Zhow states"
+      },
       "set": {
         "NAME": "Zhou states",
         "ABBREVN": "Zhou states",
@@ -196,7 +243,9 @@
     },
     {
       "years": [-1500],
-      "match": { "NAME": "Prot-Altaic pastoralists" },
+      "match": {
+        "NAME": "Prot-Altaic pastoralists"
+      },
       "set": {
         "NAME": "Proto-Altaic pastoralists",
         "SUBJECTO": "Proto-Altaic pastoralists",
@@ -207,7 +256,9 @@
     },
     {
       "years": [-1000, -700],
-      "match": { "NAME": "Prot-Altaic pastoralists" },
+      "match": {
+        "NAME": "Prot-Altaic pastoralists"
+      },
       "set": {
         "NAME": "Proto-Altaic pastoralists",
         "ABBREVN": "Proto-Altaic pastoralists",
@@ -219,7 +270,9 @@
     },
     {
       "years": [-500],
-      "match": { "NAME": "Proto-Altaic pastoralists" },
+      "match": {
+        "NAME": "Proto-Altaic pastoralists"
+      },
       "set": {
         "SUBJECTO": "Proto-Altaic pastoralists",
         "PARTOF": "Proto-Altaic pastoralists"
@@ -229,7 +282,9 @@
     },
     {
       "years": [-400],
-      "match": { "NAME": "Proto-Altaic pastoralists" },
+      "match": {
+        "NAME": "Proto-Altaic pastoralists"
+      },
       "set": {
         "ABBREVN": "Proto-Altaic pastoralists",
         "PARTOF": "Proto-Altaic pastoralists"
@@ -239,19 +294,258 @@
     },
     {
       "years": [-400],
-      "match": { "NAME": "Donghu tribes" },
+      "match": {
+        "NAME": "Donghu tribes"
+      },
       "set": {
         "ABBREVN": "Proto-Altaic pastoralists",
         "PARTOF": "Proto-Altaic pastoralists"
       },
       "source": "https://en.wikipedia.org/wiki/Donghu_people",
       "note": "Dropped letter in ABBREVN and PARTOF; only the spelling is corrected, so the Donghu tribes now link to the Proto-Altaic pastoralists as upstream intends."
+    },
+    {
+      "years": [
+        -5000, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200,
+        300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1279, 1300, 1400,
+        1492
+      ],
+      "match": {
+        "NAME": "Khoiasan",
+        "ABBREVN": "Khoiasan",
+        "SUBJECTO": "Khoiasan",
+        "PARTOF": "Khoiasan"
+      },
+      "set": {
+        "NAME": "Khoisan",
+        "ABBREVN": "Khoisan",
+        "SUBJECTO": "Khoisan",
+        "PARTOF": "Khoisan"
+      },
+      "source": "https://en.wikipedia.org/wiki/Khoisan",
+      "note": "Typo for Khoisan; upstream spells it Khoisan in 10000 BC–2000 BC."
+    },
+    {
+      "years": [-1500],
+      "match": {
+        "NAME": "Khoiasan",
+        "SUBJECTO": "Khoiasan",
+        "PARTOF": "Khoiasan"
+      },
+      "set": {
+        "NAME": "Khoisan",
+        "SUBJECTO": "Khoisan",
+        "PARTOF": "Khoisan"
+      },
+      "source": "https://en.wikipedia.org/wiki/Khoisan",
+      "note": "Typo for Khoisan; upstream spells it Khoisan in 10000 BC–2000 BC."
+    },
+    {
+      "years": [1500],
+      "match": {
+        "NAME": "Khoiasan",
+        "ABBREVN": "Khoiasan",
+        "SUBJECTO": "Khoiasan",
+        "PARTOF": "Khoiasan"
+      },
+      "count": 2,
+      "set": {
+        "NAME": "Khoisan",
+        "ABBREVN": "Khoisan",
+        "SUBJECTO": "Khoisan",
+        "PARTOF": "Khoisan"
+      },
+      "source": "https://en.wikipedia.org/wiki/Khoisan",
+      "note": "Typo for Khoisan; upstream spells it Khoisan in 10000 BC–2000 BC. This year draws the territory as 2 records with identical name fields."
+    },
+    {
+      "years": [
+        -1000, -700, -400, -323, -300, -200, 500, 600, 700, 800, 900, 1000,
+        1100, 1200, 1279, 1300, 1400
+      ],
+      "match": {
+        "NAME": "Eastern North Amercian hunter-gatherers",
+        "ABBREVN": "Eastern North Amercian hunter-gatherers",
+        "SUBJECTO": "Eastern North Amercian hunter-gatherers",
+        "PARTOF": "Eastern North Amercian hunter-gatherers"
+      },
+      "set": {
+        "NAME": "Eastern North American hunter-gatherers",
+        "ABBREVN": "Eastern North American hunter-gatherers",
+        "SUBJECTO": "Eastern North American hunter-gatherers",
+        "PARTOF": "Eastern North American hunter-gatherers"
+      },
+      "source": "https://en.wikipedia.org/wiki/Eastern_Woodlands",
+      "note": "Typo for American (transposed letters)."
+    },
+    {
+      "years": [-1500],
+      "match": {
+        "NAME": "Eastern North Amercian hunter-gatherers",
+        "SUBJECTO": "Eastern North Amercian hunter-gatherers",
+        "PARTOF": "Eastern North Amercian hunter-gatherers"
+      },
+      "set": {
+        "NAME": "Eastern North American hunter-gatherers",
+        "SUBJECTO": "Eastern North American hunter-gatherers",
+        "PARTOF": "Eastern North American hunter-gatherers"
+      },
+      "source": "https://en.wikipedia.org/wiki/Eastern_Woodlands",
+      "note": "Typo for American (transposed letters)."
+    },
+    {
+      "years": [-500],
+      "match": {
+        "NAME": "Eastern North Amercian hunter-gatherers",
+        "ABBREVN": "Eastern North Amercian hunter-gatherers",
+        "SUBJECTO": "Eastern North Amercian hunter-gatherers",
+        "PARTOF": "Eastern North Amercian hunter-gatherers"
+      },
+      "count": 2,
+      "set": {
+        "NAME": "Eastern North American hunter-gatherers",
+        "ABBREVN": "Eastern North American hunter-gatherers",
+        "SUBJECTO": "Eastern North American hunter-gatherers",
+        "PARTOF": "Eastern North American hunter-gatherers"
+      },
+      "source": "https://en.wikipedia.org/wiki/Eastern_Woodlands",
+      "note": "Typo for American (transposed letters). This year draws the territory as 2 records with identical name fields."
+    },
+    {
+      "years": [
+        -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400,
+        500, 600, 700, 800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1500
+      ],
+      "match": {
+        "NAME": "North American Pacifi foraging, hunting and fishing peoples",
+        "ABBREVN": "North American Pacifi foraging, hunting and fishing peoples",
+        "SUBJECTO": "North American Pacifi foraging, hunting and fishing peoples",
+        "PARTOF": "North American Pacifi foraging, hunting and fishing peoples"
+      },
+      "set": {
+        "NAME": "North American Pacific foraging, hunting and fishing peoples",
+        "ABBREVN": "North American Pacific foraging, hunting and fishing peoples",
+        "SUBJECTO": "North American Pacific foraging, hunting and fishing peoples",
+        "PARTOF": "North American Pacific foraging, hunting and fishing peoples"
+      },
+      "source": "https://en.wikipedia.org/wiki/Indigenous_peoples_of_the_Pacific_Northwest_Coast",
+      "note": "Typo for Pacific (dropped final letter)."
+    },
+    {
+      "years": [-1500],
+      "match": {
+        "NAME": "North American Pacifi foraging, hunting and fishing peoples",
+        "SUBJECTO": "North American Pacifi foraging, hunting and fishing peoples",
+        "PARTOF": "North American Pacifi foraging, hunting and fishing peoples"
+      },
+      "set": {
+        "NAME": "North American Pacific foraging, hunting and fishing peoples",
+        "SUBJECTO": "North American Pacific foraging, hunting and fishing peoples",
+        "PARTOF": "North American Pacific foraging, hunting and fishing peoples"
+      },
+      "source": "https://en.wikipedia.org/wiki/Indigenous_peoples_of_the_Pacific_Northwest_Coast",
+      "note": "Typo for Pacific (dropped final letter)."
+    },
+    {
+      "years": [1530, 1600, 1650, 1700, 1715],
+      "match": {
+        "NAME": "Illinnois",
+        "ABBREVN": "Illinnois",
+        "SUBJECTO": "Illinnois",
+        "PARTOF": "Illinnois"
+      },
+      "set": {
+        "NAME": "Illinois",
+        "ABBREVN": "Illinois",
+        "SUBJECTO": "Illinois",
+        "PARTOF": "Illinois"
+      },
+      "source": "https://en.wikipedia.org/wiki/Illinois_Confederation",
+      "note": "Typo for Illinois (the Illinois Confederation)."
+    },
+    {
+      "years": [1914],
+      "match": {
+        "NAME": "Anglo-Egyption Sudan",
+        "ABBREVN": "Sudan",
+        "SUBJECTO": "United Kingdom of Great Britain and Ireland",
+        "PARTOF": "Anglo-Egyption Sudan"
+      },
+      "set": {
+        "NAME": "Anglo-Egyptian Sudan",
+        "PARTOF": "Anglo-Egyptian Sudan"
+      },
+      "source": "https://en.wikipedia.org/wiki/Anglo-Egyptian_Sudan",
+      "note": "Typo for Anglo-Egyptian Sudan (1899–1956)."
+    },
+    {
+      "years": [-400],
+      "match": {
+        "NAME": "Celltic Hallsatt culture",
+        "ABBREVN": "Celltic Hallsatt culture",
+        "SUBJECTO": "Celltic Hallsatt culture",
+        "PARTOF": "Celltic Hallsatt culture"
+      },
+      "set": {
+        "NAME": "Celtic Hallstatt culture",
+        "ABBREVN": "Celtic Hallstatt culture",
+        "SUBJECTO": "Celtic Hallstatt culture",
+        "PARTOF": "Celtic Hallstatt culture"
+      },
+      "source": "https://en.wikipedia.org/wiki/Hallstatt_culture",
+      "note": "Typos for Celtic and Hallstatt; upstream spells Celts and Celtic kingdoms elsewhere."
+    },
+    {
+      "years": [1945],
+      "match": {
+        "NAME": "Fezzan (Frech Lybia)",
+        "SUBJECTO": "France",
+        "PARTOF": "Fezzan (Frech Lybia)"
+      },
+      "set": {
+        "NAME": "Fezzan (French Libya)",
+        "PARTOF": "Fezzan (French Libya)"
+      },
+      "source": "https://en.wikipedia.org/wiki/Fezzan-Ghadames_Military_Territory",
+      "note": "Typos for French and Libya; upstream spells Libya from 1914."
+    },
+    {
+      "years": [1945],
+      "match": {
+        "NAME": "Cyraneica (UK Lybia)",
+        "SUBJECTO": "United Kingdom",
+        "PARTOF": "Cyraneica (UK Lybia)"
+      },
+      "set": {
+        "NAME": "Cyrenaica (UK Libya)",
+        "PARTOF": "Cyrenaica (UK Libya)"
+      },
+      "source": "https://en.wikipedia.org/wiki/Allied_administration_of_Libya",
+      "note": "Typos for Cyrenaica and Libya; upstream spells Cyrenaica in 1715–1815 and Libya from 1914."
+    },
+    {
+      "years": [1945],
+      "match": {
+        "NAME": "Tripolitana (UK Lybia)",
+        "SUBJECTO": "United Kingdom",
+        "PARTOF": "Tripolitana (UK Lybia)"
+      },
+      "set": {
+        "NAME": "Tripolitania (UK Libya)",
+        "PARTOF": "Tripolitania (UK Libya)"
+      },
+      "source": "https://en.wikipedia.org/wiki/Allied_administration_of_Libya",
+      "note": "Typos for Tripolitania and Libya; upstream spells Tripolitania in 1715–1815 and Libya from 1914."
     }
   ],
   "places": [
     {
-      "match": { "name": "Ziz,  Palermo" },
-      "set": { "name": "Palermo" },
+      "match": {
+        "name": "Ziz,  Palermo"
+      },
+      "set": {
+        "name": "Palermo"
+      },
       "source": "https://en.wikipedia.org/wiki/Palermo",
       "note": "Raw \"<ancient name>,  <modern name>\" string. Ziz is the Phoenician name of the city founded in 734 BC; the map labels places by their modern name."
     }

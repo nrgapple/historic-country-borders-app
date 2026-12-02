@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-18T09:08:42.791Z",
+  "generatedAt": "2026-12-02T19:16:23.704Z",
   "method": "Wikidata search and English Wikipedia titles, then type (P31/P279* to a polity class) and inception/dissolution checks; see docs/HISTORICAL_CONTEXT.md",
   "summary": {
-    "names": 3013,
-    "matched": 505,
+    "names": 3012,
+    "matched": 506,
     "ambiguous": 31,
-    "none": 2477,
+    "none": 2475,
     "coverage": { "names": "16.8%", "occurrences": "28.0%", "area": "37.4%" }
   },
   "entities": {
@@ -840,10 +840,16 @@
       "years": [1600, 1800],
       "occurrences": 6
     },
-    "Anglo-Egyption Sudan": {
-      "status": "none",
-      "qid": null,
-      "evidence": ["no candidate with this exact name or Wikipedia title"],
+    "Anglo-Egyptian Sudan": {
+      "status": "matched",
+      "qid": "Q541455",
+      "label": "Anglo-Egyptian Sudan",
+      "evidence": [
+        "English Wikipedia title",
+        "exact English label or alias",
+        "type: country, dependent territory, historical country, polity, state",
+        "lifespan 1899–1956 overlaps 1 of 1 map years"
+      ],
       "years": [1914, 1914],
       "occurrences": 1
     },
@@ -3936,13 +3942,6 @@
       "years": [1492, 1492],
       "occurrences": 1
     },
-    "Celltic Hallsatt culture": {
-      "status": "none",
-      "qid": null,
-      "evidence": ["no candidate with this exact name or Wikipedia title"],
-      "years": [-400, -400],
-      "occurrences": 1
-    },
     "Celtiberians": {
       "status": "none",
       "qid": null,
@@ -3951,6 +3950,13 @@
       ],
       "years": [-1500, -700],
       "occurrences": 3
+    },
+    "Celtic Hallstatt culture": {
+      "status": "none",
+      "qid": null,
+      "evidence": ["no candidate with this exact name or Wikipedia title"],
+      "years": [-400, -400],
+      "occurrences": 1
     },
     "Celtic kingdoms": {
       "status": "none",
@@ -5462,13 +5468,6 @@
       "years": [800, 2010],
       "occurrences": 14
     },
-    "Cyraneica (UK Lybia)": {
-      "status": "none",
-      "qid": null,
-      "evidence": ["no candidate with this exact name or Wikipedia title"],
-      "years": [1945, 1945],
-      "occurrences": 1
-    },
     "Cyrenaica": {
       "status": "ambiguous",
       "qid": null,
@@ -5485,6 +5484,13 @@
       ],
       "years": [1715, 1815],
       "occurrences": 4
+    },
+    "Cyrenaica (UK Libya)": {
+      "status": "none",
+      "qid": null,
+      "evidence": ["no candidate with this exact name or Wikipedia title"],
+      "years": [1945, 1945],
+      "occurrences": 1
     },
     "Czech Republic": {
       "status": "matched",
@@ -6335,7 +6341,7 @@
       "years": [1492, 1492],
       "occurrences": 1
     },
-    "Eastern North Amercian hunter-gatherers": {
+    "Eastern North American hunter-gatherers": {
       "status": "none",
       "qid": null,
       "evidence": ["no candidate with this exact name or Wikipedia title"],
@@ -6961,7 +6967,7 @@
       "years": [1492, 1492],
       "occurrences": 1
     },
-    "Fezzan (Frech Lybia)": {
+    "Fezzan (French Libya)": {
       "status": "none",
       "qid": null,
       "evidence": ["no candidate with this exact name or Wikipedia title"],
@@ -9610,10 +9616,13 @@
       "years": [1279, 1300],
       "occurrences": 2
     },
-    "Illinnois": {
+    "Illinois": {
       "status": "none",
       "qid": null,
-      "evidence": ["no candidate with this exact name or Wikipedia title"],
+      "evidence": [
+        "rejected Q1204 (Illinois): lifespan 1818–? does not overlap the map years (1530…1715)",
+        "rejected Q1658831 (Illinois): not an instance of a state, polity, or historical country"
+      ],
       "years": [1530, 1715],
       "occurrences": 5
     },
@@ -11480,13 +11489,6 @@
       "years": [900, 1400],
       "occurrences": 7
     },
-    "Khoiasan": {
-      "status": "none",
-      "qid": null,
-      "evidence": ["no candidate with this exact name or Wikipedia title"],
-      "years": [-5000, 1500],
-      "occurrences": 28
-    },
     "Khoisan": {
       "status": "none",
       "qid": null,
@@ -11494,8 +11496,8 @@
         "rejected Q459387 (Khoisan): instance of ethnic group",
         "rejected Q33614 (Khoisan): not an instance of a state, polity, or historical country"
       ],
-      "years": [-10000, -2000],
-      "occurrences": 5
+      "years": [-10000, 1500],
+      "occurrences": 33
     },
     "Khundzi": {
       "status": "none",
@@ -17339,7 +17341,7 @@
       "years": [-5000, -2000],
       "occurrences": 4
     },
-    "North American Pacifi foraging, hunting and fishing peoples": {
+    "North American Pacific foraging, hunting and fishing peoples": {
       "status": "none",
       "qid": null,
       "evidence": ["no candidate with this exact name or Wikipedia title"],
@@ -24263,13 +24265,6 @@
       "years": [1492, 1492],
       "occurrences": 1
     },
-    "Tripolitana (UK Lybia)": {
-      "status": "none",
-      "qid": null,
-      "evidence": ["no candidate with this exact name or Wikipedia title"],
-      "years": [1945, 1945],
-      "occurrences": 1
-    },
     "Tripolitania": {
       "status": "none",
       "qid": null,
@@ -24279,6 +24274,13 @@
       ],
       "years": [1715, 1815],
       "occurrences": 4
+    },
+    "Tripolitania (UK Libya)": {
+      "status": "none",
+      "qid": null,
+      "evidence": ["no candidate with this exact name or Wikipedia title"],
+      "years": [1945, 1945],
+      "occurrences": 1
     },
     "Trucial Oman": {
       "status": "matched",

@@ -615,6 +615,42 @@ describe('reviewed name overrides', () => {
     ).toEqual(['Aragón', 'Aragón']);
   });
 
+  it('renames every record of a territory drawn as several identical records, with count', () => {
+    const twice = collection([
+      feature(name('Khoiasan')),
+      feature(name('Khoiasan'), square(10, 40, 1)),
+      feature(name('Austria'), square(20, 40, 1)),
+    ]);
+    const khoisan = {
+      years: [1500],
+      match: name('Khoiasan'),
+      set: name('Khoisan'),
+      ...reviewed,
+    };
+    const fixed = validatePayload(
+      buildPayload(
+        1500,
+        twice,
+        noPlaces,
+        overrides([{ ...khoisan, count: 2 }]),
+      ),
+    );
+    expect(names(fixed)).toEqual(['Khoisan', 'Khoisan', 'Austria']);
+    // The count is exact: a year with more or fewer records stops the refresh.
+    expect(() =>
+      buildPayload(
+        1500,
+        twice,
+        noPlaces,
+        overrides([{ ...khoisan, count: 3 }]),
+      ),
+    ).toThrow(/matches 2 records in 1500; expected exactly 3/);
+    expect(() => overrides([{ ...khoisan, count: 1 }])).toThrow(/count/);
+    expect(() => overrides([{ ...swissEntries[1], count: 2 }])).toThrow(
+      /count/,
+    );
+  });
+
   it('rejects two entries for one record and an entry that changes nothing', () => {
     const rename = (to: string) => ({
       years: [1914],
