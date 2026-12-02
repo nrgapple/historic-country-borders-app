@@ -201,10 +201,10 @@
       "rejected": 2
     },
     "1914": {
-      "url": "/data/context/1914.capitals.e9dfcb36f2d17260.json",
-      "sha256": "e9dfcb36f2d17260bcce1fa89af7a2820016fc682dff2c7082e149bcd8de1d76",
-      "bytes": 8577,
-      "capitals": 63,
+      "url": "/data/context/1914.capitals.59e19cc8570a6d08.json",
+      "sha256": "59e19cc8570a6d08fb0392e2a44fe48d7137d44be313c66b7261ae29dd6ce5fd",
+      "bytes": 8712,
+      "capitals": 64,
       "rejected": 2
     },
     "1920": {

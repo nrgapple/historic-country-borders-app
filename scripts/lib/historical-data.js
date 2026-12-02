@@ -308,7 +308,9 @@ const isCleanName = (value) =>
  * - `borders`: per-year record overrides. `match` selects exactly one source
  *   border record by exact source values; `set` replaces name fields, or
  *   `drop: "sliver"` removes a sub-km² record whose name another record of
- *   that year publishes.
+ *   that year publishes. A `set` entry may carry `count` (2 or more) when a
+ *   year draws one territory as several records with identical name fields:
+ *   the match must then select exactly that many, and all are changed.
  * - `places`: `match` selects exactly one source place; `set` renames it.
  * - `overlordAliases`: in the listed years, a SUBJECTO/PARTOF value that is
  *   not a territory resolves to the named territory for split dependencies.
@@ -366,6 +368,13 @@ function validateNameOverrides(file) {
       throw new Error(`${context} needs exactly one of set and drop`);
     if (entry.drop !== undefined && entry.drop !== 'sliver')
       throw new Error(`${context} may only drop a "sliver"`);
+    if (
+      entry.count !== undefined &&
+      (!Number.isInteger(entry.count) || entry.count < 2 || entry.drop)
+    )
+      throw new Error(
+        `${context} count must be an integer of 2 or more, on a set`,
+      );
     if (entry.set !== undefined) {
       fieldsOf(entry.set, BORDER_NAME_FIELDS, context, 'set');
       Object.values(entry.set).forEach((value) => {
@@ -418,10 +427,11 @@ const sameFields = (properties, set) =>
 /**
  * Applies one year's reviewed border overrides to a validated source
  * collection. Each entry must match exactly one source record by its exact
- * source values, no record may be matched twice, a `set` must change
- * something, and a dropped sliver must be under 1 km² with its name still
- * published by another record. A renamed or fixed upstream record therefore
- * fails the refresh instead of silently changing the published map.
+ * source values (or exactly `count` records, for a territory a year draws as
+ * several identical records), no record may be matched twice, a `set` must
+ * change something, and a dropped sliver must be under 1 km² with its name
+ * still published by another record. A renamed or fixed upstream record
+ * therefore fails the refresh instead of silently changing the published map.
  */
 function applyBorderOverrides(year, collection, overrides) {
   const entries = overrides?.borders.get(year) || [];
@@ -432,18 +442,21 @@ function applyBorderOverrides(year, collection, overrides) {
     collection.features.forEach((feature, index) => {
       if (matchesRecord(feature.properties, entry.match)) hits.push(index);
     });
-    if (hits.length !== 1)
+    const expected = entry.count ?? 1;
+    if (hits.length !== expected)
       throw new Error(
-        `${entry.context} matches ${hits.length} records in ${year}; expected exactly one`,
+        `${entry.context} matches ${hits.length} records in ${year}; expected exactly ${expected === 1 ? 'one' : expected}`,
       );
-    if (byFeature.has(hits[0]))
-      throw new Error(
-        `${entry.context} and ${byFeature.get(hits[0]).context} match the same record in ${year}`,
-      );
-    const { properties } = collection.features[hits[0]];
-    if (entry.set && sameFields(properties, entry.set))
-      throw new Error(`${entry.context} changes nothing in ${year}`);
-    byFeature.set(hits[0], entry);
+    hits.forEach((hit) => {
+      if (byFeature.has(hit))
+        throw new Error(
+          `${entry.context} and ${byFeature.get(hit).context} match the same record in ${year}`,
+        );
+      const { properties } = collection.features[hit];
+      if (entry.set && sameFields(properties, entry.set))
+        throw new Error(`${entry.context} changes nothing in ${year}`);
+      byFeature.set(hit, entry);
+    });
   });
 
   const features = [];

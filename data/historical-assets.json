@@ -16,7 +16,7 @@
     },
     "nameOverrides": {
       "file": "data/historical-name-overrides.json",
-      "sha256": "64387eb954867006933f87717acb8d8ebce3b787460c510a7eb0812f157cc354"
+      "sha256": "ea975c1c965721c56cd52b041aad2d1dd1cdcc04b65d671b0dd17640b51bf5ee"
     },
     "placeClasses": {
       "file": "data/historical-place-classes.json",
@@ -28,12 +28,12 @@
       "bytes": 4845378
     }
   },
-  "refreshedAt": "2026-11-18T09:29:19.568Z",
+  "refreshedAt": "2026-12-02T19:15:20.459Z",
   "roundingFallbackRings": 208,
   "assets": {
     "100": {
-      "url": "/data/historical/100.1c45a5fe9daad63a.json",
-      "sha256": "1c45a5fe9daad63a5da7e9c7db531bc0c0626c17ce10c2f49e5e26f8dd1854f1",
+      "url": "/data/historical/100.2cc3680d0a1c43e7.json",
+      "sha256": "2cc3680d0a1c43e7e18463e3d29cfa7f3002dc6dd98f064fbc3425482fa9e2b0",
       "bytes": 331920,
       "source": {
         "file": "world_100.geojson",
@@ -48,8 +48,8 @@
       }
     },
     "200": {
-      "url": "/data/historical/200.b9120cc64a4542ff.json",
-      "sha256": "b9120cc64a4542ff5d9275b69bf3f16080f0a414455906fbdaf286d44237beaa",
+      "url": "/data/historical/200.75cc011c52f64b00.json",
+      "sha256": "75cc011c52f64b00da9a028c43af89d0e76cf973275e88d0fb36bf50af043a27",
       "bytes": 291123,
       "source": {
         "file": "world_200.geojson",
@@ -64,8 +64,8 @@
       }
     },
     "300": {
-      "url": "/data/historical/300.1079a2548081fded.json",
-      "sha256": "1079a2548081fded8b3d88e7300134a9cac67b8ff27e07b11a443dcccaea9440",
+      "url": "/data/historical/300.affae8237dc74c2d.json",
+      "sha256": "affae8237dc74c2dc754aa44b2d4ca6c3bcdf60a820e23e53548b74f912161d3",
       "bytes": 305119,
       "source": {
         "file": "world_300.geojson",
@@ -80,8 +80,8 @@
       }
     },
     "400": {
-      "url": "/data/historical/400.cf406d575eab2a5a.json",
-      "sha256": "cf406d575eab2a5a5a7683034513a67efe4de297d3ac65d03a1b60b038c83851",
+      "url": "/data/historical/400.212af8eadbe3bc4c.json",
+      "sha256": "212af8eadbe3bc4cfb3c8c6247701bbbf732dab91d62b9cbf5d3907c5772ce59",
       "bytes": 300012,
       "source": {
         "file": "world_400.geojson",
@@ -96,8 +96,8 @@
       }
     },
     "500": {
-      "url": "/data/historical/500.d33ad9814f701ef9.json",
-      "sha256": "d33ad9814f701ef978cbf56ebff622a6737b7e099edafc85b44093dccd2f9e72",
+      "url": "/data/historical/500.57b8a2db29c04a1a.json",
+      "sha256": "57b8a2db29c04a1af899511fced17b10727dd23b487eec1cff4b4383fed07b08",
       "bytes": 373772,
       "source": {
         "file": "world_500.geojson",
@@ -112,8 +112,8 @@
       }
     },
     "600": {
-      "url": "/data/historical/600.1d5423aee78436eb.json",
-      "sha256": "1d5423aee78436eb6bf94d8c5e7c84a60341faaa65290605855d8ab0bb8a1a26",
+      "url": "/data/historical/600.0ad88b651c4f0f94.json",
+      "sha256": "0ad88b651c4f0f9402ee9142f3578faf005e4b6c9cab85daa3f56e7a2ab5d5aa",
       "bytes": 378595,
       "source": {
         "file": "world_600.geojson",
@@ -128,8 +128,8 @@
       }
     },
     "700": {
-      "url": "/data/historical/700.e0d288f7e5991afe.json",
-      "sha256": "e0d288f7e5991afe770bf2efe223629dc200ad809cde2c83eff825e45699d212",
+      "url": "/data/historical/700.f96e2b97ab24004e.json",
+      "sha256": "f96e2b97ab24004ebbbfd2d4a913156525fdef52820b9776636a0fb14b993fb1",
       "bytes": 405995,
       "source": {
         "file": "world_700.geojson",
@@ -144,8 +144,8 @@
       }
     },
     "800": {
-      "url": "/data/historical/800.3553886307a4917d.json",
-      "sha256": "3553886307a4917da2523ead3d4c849894c807fcf050857512649a8dda167d85",
+      "url": "/data/historical/800.bf63839ae20015ef.json",
+      "sha256": "bf63839ae20015ef826d8149e0fc0ba76ca66be63d45f74d18f3b7f75ab4c3e3",
       "bytes": 435432,
       "source": {
         "file": "world_800.geojson",
@@ -160,8 +160,8 @@
       }
     },
     "900": {
-      "url": "/data/historical/900.c121d3551d99b417.json",
-      "sha256": "c121d3551d99b417d10840ccc4cdecf8d39ef5c0b373a97e5ea03935ef929d30",
+      "url": "/data/historical/900.92f88d32d1e65162.json",
+      "sha256": "92f88d32d1e65162564cf24b6d67b99dbfae3a8d6ac39394d7b682e9f1d71c8b",
       "bytes": 503558,
       "source": {
         "file": "world_900.geojson",
@@ -176,8 +176,8 @@
       }
     },
     "1000": {
-      "url": "/data/historical/1000.86202f7c2a56986d.json",
-      "sha256": "86202f7c2a56986d07e0f8cf8de4fd28838d8bed810bcd9dafe8010cf5fe82eb",
+      "url": "/data/historical/1000.2798247c4d3b3b46.json",
+      "sha256": "2798247c4d3b3b46c33902b839312cdca1ea6495482f4bcf05b8324c26e8b446",
       "bytes": 489363,
       "source": {
         "file": "world_1000.geojson",
@@ -192,8 +192,8 @@
       }
     },
     "1100": {
-      "url": "/data/historical/1100.c9a0cef9dabc88da.json",
-      "sha256": "c9a0cef9dabc88da4705a24ac34131fdfe5e2624781dc4e7c36d4be0a9344540",
+      "url": "/data/historical/1100.dca684b95748de72.json",
+      "sha256": "dca684b95748de72e455a82a45d9f6e4aaf21ef39acc34f7846e7ab83baff572",
       "bytes": 477393,
       "source": {
         "file": "world_1100.geojson",
@@ -208,8 +208,8 @@
       }
     },
     "1200": {
-      "url": "/data/historical/1200.2b812be121b8cf03.json",
-      "sha256": "2b812be121b8cf0375ba25da3012b63c29fc1be5c1407e66eb4c5e9c626353c6",
+      "url": "/data/historical/1200.51e1cec581051d14.json",
+      "sha256": "51e1cec581051d144404e551c4ccfcef78ea9d6405087e56c1cd1e58814efe12",
       "bytes": 494257,
       "source": {
         "file": "world_1200.geojson",
@@ -224,8 +224,8 @@
       }
     },
     "1279": {
-      "url": "/data/historical/1279.34a2cf2ccf87d3e6.json",
-      "sha256": "34a2cf2ccf87d3e66b5bb8a19fc2ef254f84da0cdf84e2cdd18344741dd28c61",
+      "url": "/data/historical/1279.358f63bb8f8caaa4.json",
+      "sha256": "358f63bb8f8caaa4b9650217a382edd679be437df124382eeb2c2b66ddeb3c31",
       "bytes": 461941,
       "source": {
         "file": "world_1279.geojson",
@@ -240,8 +240,8 @@
       }
     },
     "1300": {
-      "url": "/data/historical/1300.c4d8b11b2ed0b185.json",
-      "sha256": "c4d8b11b2ed0b1859e6df5b4362e3357ab6e6f34093d27f76a88e426fbc48f12",
+      "url": "/data/historical/1300.dbc6ef4e9a7f4877.json",
+      "sha256": "dbc6ef4e9a7f48773f6e3ac46c7c6cbea2fcc013fd6bc82271e93ee3367962bd",
       "bytes": 457765,
       "source": {
         "file": "world_1300.geojson",
@@ -256,8 +256,8 @@
       }
     },
     "1400": {
-      "url": "/data/historical/1400.585cf3f2d3bf2775.json",
-      "sha256": "585cf3f2d3bf27757995945cfacd7b4d60f96814caf0616a4d901252022fdd58",
+      "url": "/data/historical/1400.6d7ea49a5c7003af.json",
+      "sha256": "6d7ea49a5c7003afeec8b5557ae68eb9ee35949459a1e8c848388bb35d9ab0a3",
       "bytes": 509753,
       "source": {
         "file": "world_1400.geojson",
@@ -272,9 +272,9 @@
       }
     },
     "1492": {
-      "url": "/data/historical/1492.a5b2a327bfc2e3ea.json",
-      "sha256": "a5b2a327bfc2e3ea7ce3f170b7ffe45eb919ea6e08493f05d894ad90ecb93933",
-      "bytes": 2503933,
+      "url": "/data/historical/1492.1497238133c39f6a.json",
+      "sha256": "1497238133c39f6a070481123a780591ecbce11937eeaecd3a9f50f2b3d33da1",
+      "bytes": 2503928,
       "source": {
         "file": "world_1492.geojson",
         "sha256": "b952a7804cc4ed6c14aaebcb78e2e087c34ee5b1ffa1b659325cdfb45a806af3",
@@ -288,9 +288,9 @@
       }
     },
     "1500": {
-      "url": "/data/historical/1500.a5f93e1bba55534e.json",
-      "sha256": "a5f93e1bba55534e65f6191cc27509b8156137fa83699d5255cd9919f105aa99",
-      "bytes": 520688,
+      "url": "/data/historical/1500.9e432e44c10083a5.json",
+      "sha256": "9e432e44c10083a5f1cd26d6c07d7ebb268908ea86d6c4a35639765f38ea89a9",
+      "bytes": 520683,
       "source": {
         "file": "world_1500.geojson",
         "sha256": "e59ac978dc15844089ecd4ef9e10d8f07b059197aa50505d2759fb14c08bb9d0",
@@ -304,9 +304,9 @@
       }
     },
     "1530": {
-      "url": "/data/historical/1530.bd3bfb58c4af9e6e.json",
-      "sha256": "bd3bfb58c4af9e6e0c4ca08744d816f5301e68205c069116dc0bcb17ce986cbf",
-      "bytes": 584104,
+      "url": "/data/historical/1530.c0f760a424ef9ba7.json",
+      "sha256": "c0f760a424ef9ba72107dffa31ac20ddd2bca41c1395048ea70751074f202f83",
+      "bytes": 584099,
       "source": {
         "file": "world_1530.geojson",
         "sha256": "c377bf8f034ed210af0eed07c608e58d4868e19f316a8e99fd115ed71e113a60",
@@ -320,9 +320,9 @@
       }
     },
     "1600": {
-      "url": "/data/historical/1600.029b9cbbe77073c9.json",
-      "sha256": "029b9cbbe77073c909ee1c69c72307a55c1171c8150da2ca10768eb452056708",
-      "bytes": 953193,
+      "url": "/data/historical/1600.ff2e9b2e2b08d4e0.json",
+      "sha256": "ff2e9b2e2b08d4e00d831cbc9d29c40ed1f4dd7d16ae67f819da77041ea80f1b",
+      "bytes": 953188,
       "source": {
         "file": "world_1600.geojson",
         "sha256": "b7861a585b36ee1b03521b169f782a6430c54359d055b9c120174c24596d6e54",
@@ -336,9 +336,9 @@
       }
     },
     "1650": {
-      "url": "/data/historical/1650.f2e50ab89abb6824.json",
-      "sha256": "f2e50ab89abb682438e01d43a24c60f3e8c0b51bab15248a9b700b94a8e92d9a",
-      "bytes": 966838,
+      "url": "/data/historical/1650.73e360257a1a9cfa.json",
+      "sha256": "73e360257a1a9cfa3fecf7e8a979ae252b64f3d34231f7bbb384529b59ff1085",
+      "bytes": 966833,
       "source": {
         "file": "world_1650.geojson",
         "sha256": "89a02480ed0287cfa0be46fde05a52423d7f277291a300f27eb5b63b8762926e",
@@ -352,9 +352,9 @@
       }
     },
     "1700": {
-      "url": "/data/historical/1700.87ddf88fc6cb81e6.json",
-      "sha256": "87ddf88fc6cb81e6b3390e2981267d1ab462f6b0094af737b83b41e499271094",
-      "bytes": 947374,
+      "url": "/data/historical/1700.388cc7fb39a0f730.json",
+      "sha256": "388cc7fb39a0f73028f33e7bb3940c5a48c66f4bc50622014c7eca302480da9e",
+      "bytes": 947369,
       "source": {
         "file": "world_1700.geojson",
         "sha256": "aec58dce0cd6dc084299bce973ec115b65b96822ad27d9cbc39fd5baa7627ec0",
@@ -368,9 +368,9 @@
       }
     },
     "1715": {
-      "url": "/data/historical/1715.2ea09c1ef1f7bbbe.json",
-      "sha256": "2ea09c1ef1f7bbbe95beb7d6894908d9f49e2e22198c79725938430fb93256a5",
-      "bytes": 977780,
+      "url": "/data/historical/1715.8d1246e7fad280f5.json",
+      "sha256": "8d1246e7fad280f52a8de17c754df0aa1ed341b89a3c5112396dda1558ef67de",
+      "bytes": 977775,
       "source": {
         "file": "world_1715.geojson",
         "sha256": "837eac1956364a5f18e53255d4f9df10d7eb91dd6bec0678a7ff49dc38e68861",
@@ -464,8 +464,8 @@
       }
     },
     "1914": {
-      "url": "/data/historical/1914.828ce15509c17895.json",
-      "sha256": "828ce15509c17895a3eb471b04d421ec6fc9f0c5854bd76325c46c35748212f7",
+      "url": "/data/historical/1914.f36826030615c4e5.json",
+      "sha256": "f36826030615c4e57c6339922a463e0565f86306f512f13a003ece55e20062d6",
       "bytes": 730847,
       "source": {
         "file": "world_1914.geojson",
@@ -528,9 +528,9 @@
       }
     },
     "1945": {
-      "url": "/data/historical/1945.bf55b26115328934.json",
-      "sha256": "bf55b26115328934af0a2db573bdb2cf401241e3aaa519dcc47359064e9d0913",
-      "bytes": 765294,
+      "url": "/data/historical/1945.4c58b0738d1b7edb.json",
+      "sha256": "4c58b0738d1b7edbdad8e1e16910edeaff2f7c76921926da9830797fd005e145",
+      "bytes": 765300,
       "source": {
         "file": "world_1945.geojson",
         "sha256": "4fefbc8f613b700f86e8ff74ce09288b6698d22ff29f225a5ff1cc8137e7fb2e",
@@ -656,9 +656,9 @@
       }
     },
     "-5000": {
-      "url": "/data/historical/bc5000.2a9b79eee721de6b.json",
-      "sha256": "2a9b79eee721de6b76d7a58298a2c8dfb90185c21a45f501b72ef36b7e1d27b9",
-      "bytes": 494024,
+      "url": "/data/historical/bc5000.90c6f00f3631f313.json",
+      "sha256": "90c6f00f3631f313f1d14b205de89b71082f3af7d7fdabbcbe30db8d7e7353a1",
+      "bytes": 494019,
       "source": {
         "file": "world_bc5000.geojson",
         "sha256": "4ae8721545dd9236e0cfe414e83f9da28ec681f70d23d80c18407fa28cf1908c",
@@ -720,8 +720,8 @@
       }
     },
     "-1500": {
-      "url": "/data/historical/bc1500.8cc44213f745d4b1.json",
-      "sha256": "8cc44213f745d4b1eab24982430aa994ba4fb1fc5b2c48c5ec8cec147df338e5",
+      "url": "/data/historical/bc1500.d4fd3b3dc504477f.json",
+      "sha256": "d4fd3b3dc504477f04021721367d44af8e840990b6d59d87d45840c67304397e",
       "bytes": 377003,
       "source": {
         "file": "world_bc1500.geojson",
@@ -736,8 +736,8 @@
       }
     },
     "-1000": {
-      "url": "/data/historical/bc1000.0e6fbefd406427e6.json",
-      "sha256": "0e6fbefd406427e658eb97ec0569866b1dd40859bc4a307131ed116030eeeb05",
+      "url": "/data/historical/bc1000.a7407aa42ae54a54.json",
+      "sha256": "a7407aa42ae54a54d59ec9afc062959de1731ba3b8b82fe617271670184fd1dd",
       "bytes": 379418,
       "source": {
         "file": "world_bc1000.geojson",
@@ -752,8 +752,8 @@
       }
     },
     "-700": {
-      "url": "/data/historical/bc700.b50487081f712ce7.json",
-      "sha256": "b50487081f712ce7574cd428d35a09439ddfd6965d58b79c5c938877baa9e790",
+      "url": "/data/historical/bc700.db580a2d5e34bddb.json",
+      "sha256": "db580a2d5e34bddb20446b5a8695cc9809ddea3d3cb746f2eac1b0b1f1d3fd36",
       "bytes": 385200,
       "source": {
         "file": "world_bc700.geojson",
@@ -768,8 +768,8 @@
       }
     },
     "-500": {
-      "url": "/data/historical/bc500.13e3fe76127833fd.json",
-      "sha256": "13e3fe76127833fd9b6743da9363c1de1406141e3030b66df38be6afd2d50909",
+      "url": "/data/historical/bc500.e6ce4a09edb853d1.json",
+      "sha256": "e6ce4a09edb853d141efec10a8758f05402f506e586dad1da81d6d40648339f7",
       "bytes": 348255,
       "source": {
         "file": "world_bc500.geojson",
@@ -784,8 +784,8 @@
       }
     },
     "-400": {
-      "url": "/data/historical/bc400.02dd159fb804db4f.json",
-      "sha256": "02dd159fb804db4f02df373eec11a5b4dd0ea0889ca1332532a38944c7e2e4a7",
+      "url": "/data/historical/bc400.71574eaef886e00c.json",
+      "sha256": "71574eaef886e00cd49f93c66741d8ef4b0cee689f1f00b28645c415587061fd",
       "bytes": 384994,
       "source": {
         "file": "world_bc400.geojson",
@@ -800,8 +800,8 @@
       }
     },
     "-323": {
-      "url": "/data/historical/bc323.a8fbb713360982ed.json",
-      "sha256": "a8fbb713360982edefad570243d3c0d2046e5022383c252fbb6e1a5efd4f7e71",
+      "url": "/data/historical/bc323.b776005af639210a.json",
+      "sha256": "b776005af639210a32763e6df7be1d6fb893f25e602ac2eb2b38a29381dd1f0a",
       "bytes": 310779,
       "source": {
         "file": "world_bc323.geojson",
@@ -816,8 +816,8 @@
       }
     },
     "-300": {
-      "url": "/data/historical/bc300.a1ac5ac85e68fb1a.json",
-      "sha256": "a1ac5ac85e68fb1a2debc0a09bda229eaefad79a682f6c55b4b9b5a17f5dcddd",
+      "url": "/data/historical/bc300.f97d3dc758a6d14c.json",
+      "sha256": "f97d3dc758a6d14c1d6799772c2e57dc9ca7104a5118c2e84e03b6052ed91329",
       "bytes": 315693,
       "source": {
         "file": "world_bc300.geojson",
@@ -832,8 +832,8 @@
       }
     },
     "-200": {
-      "url": "/data/historical/bc200.5b7e387e0d392492.json",
-      "sha256": "5b7e387e0d39249203137b7594573294b665ddf852c47988c8370554bb0cdb32",
+      "url": "/data/historical/bc200.a228626578c42db0.json",
+      "sha256": "a228626578c42db0b933c88dbe280357c102ad767ed39611ea71000a80e9eb4f",
       "bytes": 431062,
       "source": {
         "file": "world_bc200.geojson",
@@ -848,8 +848,8 @@
       }
     },
     "-100": {
-      "url": "/data/historical/bc100.189a927cf5d7bc8a.json",
-      "sha256": "189a927cf5d7bc8a2c2d05c3c5100848273bf65d8f012c6a4b85e196ffe82f17",
+      "url": "/data/historical/bc100.cc5559f71366c0a4.json",
+      "sha256": "cc5559f71366c0a4838a231e370ca8c9d7ecbc7ab8be695ae48e8e917558b3ff",
       "bytes": 318236,
       "source": {
         "file": "world_bc100.geojson",
@@ -864,8 +864,8 @@
       }
     },
     "-1": {
-      "url": "/data/historical/bc1.d5e125ef611c9022.json",
-      "sha256": "d5e125ef611c902298c2db0e81451a04b931dd647d8212ca717e4ac1f9b72904",
+      "url": "/data/historical/bc1.3b662f7bd3db574c.json",
+      "sha256": "3b662f7bd3db574c4696cb2831d5b18076569f76358d6589db2ff4818cc39a69",
       "bytes": 324021,
       "source": {
         "file": "world_bc1.geojson",
